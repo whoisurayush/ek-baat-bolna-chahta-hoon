@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Ek Baat Bolna Chahta Hoon 💖</title>
-  <meta name="description" content="Ek khaas 21-page interactive proposal book… open karo, feel karo aur aakhir tak zaroor dekhna ❤️" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%92%96%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%92%96%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <meta name="description" content="Ek khaas 28-page interactive proposal book… open karo, feel karo aur aakhir tak zaroor dekhna ❤️" />
   <meta name="theme-color" content="#140814" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1197,6 +1199,15 @@ img,svg,canvas{display:block;max-width:100%;}
     /* Page 8: Sacred Geometry Heart Canvas Overlay (before Page 8 Purple Tulip) */
         /* Infinite Mirror Page 7 */
     section[id$='-screen'] canvas { transform: translateZ(0); }
+    body.in-animation-mode {
+      background: #020308 !important;
+    }
+    body.in-animation-mode #book-stage {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
     #infinite-mirror-screen {
       position: fixed;
       inset: 0;
@@ -1246,7 +1257,145 @@ img,svg,canvas{display:block;max-width:100%;}
       pointer-events: auto;
     }
 
-    /* Page 10: VS Code Song Lyrics Terminal Overlay */
+
+    /* Pages 11-21: Romantic Shayari Gallery Pages */
+    .shayari-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 69;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.75s ease;
+      overflow-y: auto;
+      padding-top: 108px;
+      padding-bottom: 30px;
+      padding-left: 16px;
+      padding-right: 16px;
+      box-sizing: border-box;
+    }
+    @media (min-width: 640px) {
+      .shayari-screen {
+        padding-top: 118px;
+        padding-bottom: 38px;
+      }
+    }
+    .shayari-top-badges {
+      position: fixed;
+      top: 56px;
+      left: 12px;
+      right: 12px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .shayari-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .shayari-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, rgba(255, 192, 203, 0.55), transparent),
+        radial-gradient(2px 2px at 84% 18%, rgba(253, 230, 138, 0.50), transparent),
+        radial-gradient(2.5px 2.5px at 26% 78%, rgba(244, 114, 182, 0.45), transparent),
+        radial-gradient(2px 2px at 74% 72%, rgba(251, 113, 133, 0.50), transparent),
+        radial-gradient(1.5px 1.5px at 52% 12%, rgba(255, 228, 236, 0.55), transparent),
+        radial-gradient(2px 2px at 90% 52%, rgba(249, 168, 212, 0.45), transparent);
+      animation: shayariTwinkle 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes shayariTwinkle {
+      0% { opacity: 0.45; transform: scale(1); }
+      100% { opacity: 0.95; transform: scale(1.03); }
+    }
+    .shayari-title {
+      font-family: "Dancing Script", "Great Vibes", "Cormorant Garamond", cursive, serif;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 22px rgba(244, 114, 182, 0.55), 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .shayari-title.is-hindi {
+      font-family: "Kalam", "Noto Serif Devanagari", serif;
+      letter-spacing: 0.01em;
+    }
+    .shayari-card {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      border-radius: 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 26px 22px;
+      overflow-y: auto;
+      max-height: 51vh;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(253, 164, 175, 0.4) transparent;
+      animation: shayariCardFloat 6s ease-in-out infinite;
+    }
+    @media (min-width: 640px) {
+      .shayari-card {
+        padding: 36px 40px;
+        max-height: 54vh;
+      }
+    }
+    @keyframes shayariCardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .shayari-text {
+      font-family: "Cormorant Garamond", "Dancing Script", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      text-align: center;
+      white-space: pre-line;
+      word-break: break-word;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(244, 114, 182, 0.25));
+      letter-spacing: 0.01em;
+    }
+    .shayari-text.size-lg {
+      font-size: clamp(25px, 6.1vw, 37px);
+      line-height: 1.56;
+    }
+    .shayari-text.size-md {
+      font-size: clamp(21px, 5.1vw, 31px);
+      line-height: 1.54;
+    }
+    .shayari-text.size-sm {
+      font-size: clamp(18px, 4.4vw, 24px);
+      line-height: 1.58;
+    }
+    .shayari-text.is-hindi {
+      font-family: "Kalam", "Noto Serif Devanagari", serif;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+    }
+    .shayari-text.is-hindi.size-sm {
+      font-size: clamp(18.5px, 4.5vw, 24.5px);
+      line-height: 1.68;
+    }
+    .shayari-quote-mark {
+      font-family: "Great Vibes", "Cormorant Garamond", serif;
+      font-size: 40px;
+      line-height: 0.7;
+      opacity: 0.65;
+      user-select: none;
+    }
+    .shayari-divider {
+      width: 68px;
+      height: 1.5px;
+      margin: 10px auto 0;
+      border-radius: 999px;
+      opacity: 0.65;
+    }
+
+    /* Page 10: Legacy placeholder kept minimal */
     #song-lyrics-screen {
       position: fixed;
       inset: 0;
@@ -1412,6 +1561,75 @@ img,svg,canvas{display:block;max-width:100%;}
       pointer-events: none;
       transition: opacity 0.85s ease;
     }
+    #credits-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 79;
+      background: radial-gradient(circle at 50% 35%, #160a1e 0%, #07040c 60%, #020206 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      overflow: hidden;
+    }
+    #credits-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .credits-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+    }
+    .credits-roll {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(92vw, 480px);
+      transform: translate3d(-50%, 100vh, 0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 18px 24px;
+      will-change: transform;
+    }
+    .credit-block {
+      margin-bottom: 34px;
+      width: 100%;
+    }
+    .credit-role {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(253, 230, 138, 0.78);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .credit-name {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(22px, 6vw, 31px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff7ed;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+    }
+    .credit-name.is-rose {
+      color: #fecdd3;
+      text-shadow: 0 0 20px rgba(244, 114, 182, 0.35);
+    }
+    .credits-end-card {
+      margin-top: 28px;
+      width: 100%;
+      padding: 28px 20px 26px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.08) 0%, rgba(190,24,93,0.16) 55%, rgba(251,191,36,0.08) 100%);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
     #fireworks-screen.active, #seasons-tree-screen.active {
       opacity: 1;
       pointer-events: auto;
@@ -1552,7 +1770,7 @@ img,svg,canvas{display:block;max-width:100%;}
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
     }
 
-    /* Fix nested inner span rectangle inside rounded phase pills (e.g. Page 15 • For You!) */
+    /* Fix nested inner span rectangle inside rounded phase pills (e.g. Page 21 • For You!) */
     [id$="-phase"],
     [id$="-phase"] > *,
     .ios-glass > span,
@@ -1652,6 +1870,9 @@ img,svg,canvas{display:block;max-width:100%;}
 section .subtle-swipe-btn{transition:opacity .6s ease}
 .screen-locked .subtle-swipe-btn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Kalam:wght@400;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="flex flex-col items-center justify-center relative select-none">
 
@@ -1762,38 +1983,280 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     </div>
   </section>
 
-  <!-- PAGE 10: ROMANTIC SONG LYRICS (WITH OPTIONAL COLLAPSIBLE song.py CODE) -->
-  <section id="song-lyrics-screen" class="flex flex-col items-center justify-between pt-24 pb-7 sm:pb-10 px-4 overflow-y-auto">
-    <div class="absolute top-14 left-3 z-10 max-w-[58vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-pink-400/30 text-[11px] font-semibold text-pink-200">
-      🎵 <span id="song-phase">Page 11 • Playing Lyrics...</span>
+  <!-- PAGE 11: SHAYARI 1 OF 7 -->
+  <section id="shayari-1-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 20%, #3d0f28 0%, #1a0714 58%, #0a030a 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.45); color:#fda4af;">
+        💌 Page 11 • Shayari 1 of 7
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.45); color:#fda4af;">
+        💖 1/7
+      </span>
     </div>
 
-    <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
-      <button id="btn-song-replay" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-pink-100 cursor-pointer">
-        ↻ Replay
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title text-3xl sm:text-4xl font-bold leading-snug" style="color:#fda4af;">
+          Yaad Tumhari
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #fda4af, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(251, 113, 133, 0.22), rgba(34, 8, 24, 0.78) 72%); border:1px solid rgba(253, 164, 175, 0.45); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(244, 63, 94, 0.28);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#fda4af;">“</div>
+        <p class="shayari-text size-lg" style="background-image:linear-gradient(135deg, #ffe4ec 0%, #ff9ec2 45%, #f9c87c 100%);">Na jane kyu ati hi yaad tumhari 
+Chura le jati hai aakhon se nind hamri
+Yahi khyal rehta hai subha shaam
+Kab hogi mulakat hamaari</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#fda4af;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-1" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(253, 164, 175, 0.45);">
+        <span class="water-wave"></span>
+        <span class="relative z-10">Please Swipe</span>
+        <span class="relative z-10 nudge-x">❯</span>
       </button>
     </div>
+  </section>
 
-    <div class="w-full max-w-xl my-auto flex flex-col items-center gap-5">
-      <div class="text-center space-y-1">
-        <p class="jeene-title-glow text-3xl sm:text-4xl font-bold">
-          Jeene Laga Hoon… ❤️
-        </p>
-        <p class="text-[11px] sm:text-xs tracking-[0.22em] uppercase text-pink-300/75">
-          Just for you 💖
-        </p>
+  <!-- PAGE 12: SHAYARI 2 OF 7 -->
+  <section id="shayari-2-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 20%, #411124 0%, #1d0611 60%, #0b0207 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(254, 205, 211, 0.42); color:#fecdd3;">
+        💌 Page 12 • Shayari 2 of 7
       </div>
-
-      <!-- CLEAN ROMANTIC LYRICS STAGE -->
-      <div class="w-full rounded-3xl px-5 sm:px-8 py-6 sm:py-8 backdrop-blur-xl shadow-2xl text-center" style="background:radial-gradient(circle at 50% 0%, rgba(244,63,94,0.16), rgba(24,8,18,0.72) 70%); border:1px solid rgba(253,164,175,0.34); box-shadow:0 20px 55px rgba(0,0,0,0.6), 0 0 36px rgba(244,63,94,0.16);">
-        <div id="song-terminal-output" class="space-y-3 text-base sm:text-xl min-h-[210px] sm:min-h-[248px] whitespace-pre-wrap break-words" style="max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
-      </div>
-
-      
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(254, 205, 211, 0.42); color:#fecdd3;">
+        💖 2/7
+      </span>
     </div>
 
-    <div id="song-bottom-bar" class="relative z-20 flex flex-col items-center gap-2 text-center mt-2">
-      <button id="btn-song-to-tulip" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/50 via-pink-500/45 to-purple-600/60 text-xs sm:text-sm font-bold text-purple-50 cursor-pointer inline-flex items-center gap-2">
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title text-3xl sm:text-4xl font-bold leading-snug" style="color:#fecdd3;">
+          Khudko Tera Likhun
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #fecdd3, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(251, 146, 160, 0.22), rgba(38, 8, 22, 0.80) 72%); border:1px solid rgba(254, 205, 211, 0.42); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(251, 113, 133, 0.28);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#fecdd3;">“</div>
+        <p class="shayari-text size-lg" style="background-image:linear-gradient(135deg, #fff5f7 0%, #ff8fb8 50%, #ffd89b 100%);">Tumhe kabhi pura likhu phir kabhi aadhura 
+Mai raaton main baith kr tumhe savera likhu main jb bhi liku bas itna likhu 
+Khudko tera aur tujko mera likhu</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#fecdd3;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-2" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(254, 205, 211, 0.42);">
+        <span class="water-wave"></span>
+        <span class="relative z-10">Please Swipe</span>
+        <span class="relative z-10 nudge-x">❯</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 13: SHAYARI 3 OF 7 -->
+  <section id="shayari-3-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 20%, #3a142d 0%, #170614 60%, #080209 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(249, 168, 212, 0.44); color:#f9a8d4;">
+        💌 Page 13 • Shayari 3 of 7
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(249, 168, 212, 0.44); color:#f9a8d4;">
+        💖 3/7
+      </span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title text-3xl sm:text-4xl font-bold leading-snug" style="color:#f9a8d4;">
+          Duniya Ki Khubsurti
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #f9a8d4, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(244, 114, 182, 0.22), rgba(34, 8, 28, 0.80) 72%); border:1px solid rgba(249, 168, 212, 0.44); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(236, 72, 153, 0.26);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#f9a8d4;">“</div>
+        <p class="shayari-text size-lg" style="background-image:linear-gradient(135deg, #fdf2f8 0%, #f9a8d4 48%, #fde68a 100%);">Jo jii bhar dekhne baithe usse to sam kya 
+Ek umr bhi kaam lagti hai 
+Bo itni khubsurat hai uske aage mujhe duniya ki har khubsurti bhram lagti hai</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#f9a8d4;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-3" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(249, 168, 212, 0.44);">
+        <span class="water-wave"></span>
+        <span class="relative z-10">Please Swipe</span>
+        <span class="relative z-10 nudge-x">❯</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 14: SHAYARI 4 OF 7 -->
+  <section id="shayari-4-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 22%, #3f0e1c 0%, #1c050d 60%, #0a0205 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.44); color:#fda4af;">
+        💌 Page 14 • Shayari 4 of 7
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.44); color:#fda4af;">
+        💖 4/7
+      </span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title text-3xl sm:text-4xl font-bold leading-snug" style="color:#fda4af;">
+          Itfaaq Thodi Hai
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #fda4af, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(251, 113, 133, 0.20), rgba(38, 7, 16, 0.80) 72%); border:1px solid rgba(253, 164, 175, 0.44); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(225, 29, 72, 0.28);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#fda4af;">“</div>
+        <p class="shayari-text size-md" style="background-image:linear-gradient(135deg, #ffe4e6 0%, #fb7185 48%, #fde68a 100%);">Hum jo mile tumse 
+Itfaaq thodi hai
+Milke tumhe chhod de majak thodi hai 
+Agr hoti tumse mohabbat ek had tak
+To chhod dete par hmari mohabbat ka hisaab thodi hai 
+Ab tum dhoondhoge mere iss gazal ka jawab ye mere dil ki awaz hai kitaab thodi hai ..</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#fda4af;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-4" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(253, 164, 175, 0.44);">
+        <span class="water-wave"></span>
+        <span class="relative z-10">Please Swipe</span>
+        <span class="relative z-10 nudge-x">❯</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 15: SHAYARI 5 OF 7 -->
+  <section id="shayari-5-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 20%, #3d102a 0%, #1a0614 60%, #090208 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.46); color:#fda4af;">
+        💌 Page 15 • Shayari 5 of 7
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.46); color:#fda4af;">
+        💖 5/7
+      </span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title text-3xl sm:text-4xl font-bold leading-snug" style="color:#fda4af;">
+          Sirf Tum Ho
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #fda4af, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.22), rgba(34, 7, 24, 0.80) 72%); border:1px solid rgba(253, 164, 175, 0.46); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(244, 63, 94, 0.30);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#fda4af;">“</div>
+        <p class="shayari-text size-md" style="background-image:linear-gradient(135deg, #fff1f2 0%, #ff9ec2 50%, #fde68a 100%);">Kaise dekhun main kisi aur ko, Ki meri aankhon mein sirf tum ho.
+Nazare laakh haseen sahi, Magar meri nazar mein khoobsurat sirf tum ho.
+Chaand, phool, khushbu, ye sab bhi achha hai, Magar kya karun main in sab ka, Jab mere liye sirf tum ho. ❤️</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#fda4af;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-5" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(253, 164, 175, 0.46);">
+        <span class="water-wave"></span>
+        <span class="relative z-10">Please Swipe</span>
+        <span class="relative z-10 nudge-x">❯</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 16: SHAYARI 6 OF 7 -->
+  <section id="shayari-6-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 18%, #410e24 0%, #1b0612 60%, #090208 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.46); color:#fda4af;">
+        💌 Page 16 • Shayari 6 of 7
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(253, 164, 175, 0.46); color:#fda4af;">
+        💖 6/7
+      </span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title is-hindi text-3xl sm:text-4xl font-bold leading-snug" style="color:#fda4af;">
+          तेरी हिफाज़त
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #fda4af, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(251, 113, 133, 0.22), rgba(36, 8, 22, 0.82) 72%); border:1px solid rgba(253, 164, 175, 0.46); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(244, 63, 94, 0.28);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#fda4af;">“</div>
+        <p class="shayari-text size-sm is-hindi" style="background-image:linear-gradient(135deg, #fff1f2 0%, #ffb3c6 48%, #fde68a 100%);">कर लूँगा मैं बाकी सारे काम, पर तेरी हिफाज़त सबसे पहले है।
+तेरी परेशानियाँ भी तो अब, मेरी परेशानी है।
+ये दो कहानियाँ मिल-जुलकर बन रही, हमारी एक कहानी है।
+तुझे तंग करने में सबसे अव्वल, बना रहे सब साज़िश है।
+तेरी हँसी ना चुरा ले कोई, यही तो मेरी ख्वाहिश है।
+बताते रहना तुम मुझको, जो भी किस्सा तुम्हें बताना हो।
+लड़ सकता हूँ एक से, या सामने पूरा ज़माना हो।
+क्योंकि दुनिया भर के मसले बाद में, तेरी शिकायत सबसे पहले है।
+कर लूँगा मैं बाकी सारे काम, पर तेरी हिफाज़त सबसे पहले है। ❤️</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#fda4af;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-6" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(253, 164, 175, 0.46);">
+        <span class="water-wave"></span>
+        <span class="relative z-10">Please Swipe</span>
+        <span class="relative z-10 nudge-x">❯</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 17: SHAYARI 7 OF 7 -->
+  <section id="shayari-7-screen" class="shayari-screen flex flex-col items-center justify-between" style="background:radial-gradient(circle at 50% 20%, #380d2d 0%, #160516 60%, #07020a 100%);">
+    <div class="shayari-ambient"></div>
+    <div class="shayari-top-badges">
+      <div class="max-w-[68vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(252, 211, 77, 0.44); color:#fcd34d;">
+        💌 Page 17 • Shayari 7 of 7
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border text-[11px] font-semibold" style="border-color:rgba(252, 211, 77, 0.44); color:#fcd34d;">
+        💖 7/7
+      </span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-2xl my-auto flex flex-col items-center gap-3 sm:gap-4 px-1 pt-2 pb-2">
+      <div class="text-center">
+        <p class="shayari-title text-3xl sm:text-4xl font-bold leading-snug" style="color:#fcd34d;">
+          Meri Dua Sirf Tum
+        </p>
+        <div class="shayari-divider" style="background:linear-gradient(90deg, transparent, #fcd34d, transparent);"></div>
+      </div>
+
+      <div class="shayari-card shadow-2xl" style="background:radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.18), rgba(34, 8, 28, 0.82) 72%); border:1px solid rgba(252, 211, 77, 0.44); box-shadow:0 22px 60px rgba(0,0,0,0.62), 0 0 42px rgba(244, 114, 182, 0.30);">
+        <div class="text-center mb-1 shayari-quote-mark" style="color:#fcd34d;">“</div>
+        <p class="shayari-text size-md" style="background-image:linear-gradient(135deg, #fff7ed 0%, #ff9ec2 46%, #f5c542 100%);">Zaroori nahi har roz izhaar ho,
+Kuch ehsaas bas aankhon se bayaan hote hain.
+Bheed mein chahe kitne bhi chehre hon,
+Mere dil ke raaste sirf tum tak hi aate hain.
+
+Na chaand ki chahat, na sitaron ka shauk hai,
+Bas har subah tumhari muskaan se ho,
+Aur har shaam tumhare saath — yahi meri dua hai. ❤️</p>
+        <div class="text-center mt-2 shayari-quote-mark" style="color:#fcd34d;">”</div>
+      </div>
+    </div>
+
+    <div class="relative z-20 flex flex-col items-center gap-2 text-center mt-3">
+      <button id="btn-shayari-next-7" class="subtle-swipe-btn liquid-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-500/55 via-pink-500/45 to-amber-500/45 text-xs sm:text-sm font-bold text-rose-50 cursor-pointer inline-flex items-center gap-2" style="border:1px solid rgba(252, 211, 77, 0.44);">
         <span class="water-wave"></span>
         <span class="relative z-10">Please Swipe</span>
         <span class="relative z-10 nudge-x">❯</span>
@@ -1839,7 +2302,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="spider-lily-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[60vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-red-400/30 text-[11px] font-semibold text-rose-200">
-      🌺 <span id="lily-phase">Page 13 • Growing Spider Lily...</span>
+      🌺 <span id="lily-phase">Page 19 • Growing Spider Lily...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -1873,7 +2336,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
     <!-- Top-left page badge (no spoiler names) -->
     <div class="absolute top-14 left-3 z-10 max-w-[36vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/30 text-[11px] font-semibold text-amber-100">
-      ✨ <span id="cat-phase">Page 13</span>
+      ✨ <span id="cat-phase">Page 20</span>
     </div>
 
     <!-- Dainty top-center live time & sun/moon indicator (from reference video) -->
@@ -1908,7 +2371,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
         Har phool mein tumhari muskaan hai… Welcome Home ❤️
       </p>
       <div class="flex items-center justify-center gap-3 flex-wrap">
-        <span class="text-xs text-amber-200/80 tracking-wider uppercase">— whoisur_ayush ✨</span>
+        <span class="text-xs text-amber-200/80 tracking-wider uppercase">— Ritik ✨</span>
         <button id="btn-cat-to-portrait" class="subtle-swipe-btn liquid-btn px-5 py-1.5 rounded-full bg-gradient-to-r from-indigo-600/70 via-purple-600/65 to-rose-500/65 text-xs font-bold text-rose-50 cursor-pointer inline-flex items-center gap-1.5">
           <span class="water-wave"></span>
           <span class="relative z-10">Please Swipe</span>
@@ -1924,7 +2387,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="bouquet-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[60vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-pink-300/30 text-[11px] font-semibold text-pink-100">
-      💐 <span id="bq-phase">Page 15 • Arranging Bouquet...</span>
+      💐 <span id="bq-phase">Page 21 • Arranging Bouquet...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -1952,7 +2415,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="blindfold-rose-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[66vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-pink-300/30 text-[11px] font-semibold text-pink-100">
-      🌸 <span id="bf-phase">Page 16 • Gathering Stars...</span>
+      🌸 <span id="bf-phase">Page 22 • Gathering Stars...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -1981,7 +2444,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="rose-silhouette-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[66vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-pink-300/30 text-[11px] font-semibold text-pink-100">
-      🌹 <span id="rose-sil-phase">Page 17 • Tracing Silhouette...</span>
+      🌹 <span id="rose-sil-phase">Page 23 • Tracing Silhouette...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -2010,7 +2473,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="couple-portrait-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[66vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-indigo-300/35 text-[11px] font-semibold text-indigo-100">
-      💜 <span id="portrait-phase">Page 18 • Sketching Outline...</span>
+      💜 <span id="portrait-phase">Page 24 • Sketching Outline...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -2042,7 +2505,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="armor-portrait-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[62vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-cyan-300/30 text-[11px] font-semibold text-cyan-100">
-      🛡️ <span id="armor-phase">Page 19 • Sketching Ink Lines...</span>
+      🛡️ <span id="armor-phase">Page 25 • Sketching Ink Lines...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -2074,7 +2537,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
     <div class="absolute top-14 left-3 z-10 max-w-[62vw] truncate px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/30 text-[11px] font-semibold text-amber-100">
-      🎆 <span id="fw-phase">Page 20 • Lighting The Bridge...</span>
+      🎆 <span id="fw-phase">Page 26 • Lighting The Bridge...</span>
     </div>
 
     <div class="absolute top-14 right-3 z-20 flex items-center gap-1.5">
@@ -2136,10 +2599,83 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
       <div class="water-glass-pill" style="width:100%;text-align:center;padding:10px 16px;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <span class="font-handwriting text-xl sm:text-2xl text-rose-200 font-semibold leading-none">Always Blooming For You ❤️</span>
-        <button id="btn-st-replay-book" style="border-radius:9999px;backdrop-filter:blur(16px);border:1px solid rgba(254,240,138,0.65);box-shadow:inset 0 1px 1px rgba(255,255,255,0.65),0 6px 18px rgba(0,0,0,0.28);" class="liquid-btn px-4 py-1.5 rounded-full bg-amber-500/45 border border-amber-300/40 text-[11px] font-semibold text-amber-50 cursor-pointer">
+        <button id="btn-st-to-credits" style="border-radius:9999px;backdrop-filter:blur(16px);border:1px solid rgba(254,240,138,0.62);box-shadow:inset 0 1px 1px rgba(255,255,255,0.58),0 6px 18px rgba(0,0,0,0.28);" class="liquid-btn px-4 py-1.5 rounded-full bg-amber-500/35 border border-amber-300/40 text-[11px] font-semibold text-amber-50 cursor-pointer">
           <span class="water-wave"></span>
-          <span class="relative z-10">↻ Replay Book</span>
+          <span class="relative z-10">Credits ›</span>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 22: CINEMATIC MOVIE END CREDITS -->
+  <section id="credits-screen" class="flex flex-col items-center justify-center">
+    <canvas id="credits-canvas" class="absolute inset-0 w-full h-full block pointer-events-none"></canvas>
+
+    <!-- Subtle Top Bar with Replay Credits -->
+    <div class="absolute top-14 left-3.5 right-3 z-20 flex items-center justify-between pointer-events-none select-none">
+      <div class="water-glass-pill px-3.5 py-1 rounded-full text-[11px] font-semibold text-amber-100/95 tracking-wide">
+        <span id="credits-phase">🎬 End Credits</span>
+      </div>
+      <button id="btn-credits-replay" class="water-glass-pill pointer-events-auto px-3.5 py-1 rounded-full text-[11px] font-semibold text-white cursor-pointer" style="text-shadow:0 1px 4px rgba(0,0,0,0.4);">
+        <span class="relative z-10">↻ Replay</span>
+      </button>
+    </div>
+
+    <div id="credits-viewport" class="credits-viewport z-10">
+      <div id="credits-roll" class="credits-roll">
+        <div class="credit-block" style="margin-bottom:46px;">
+          <div style="font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(249,168,212,0.85);margin-bottom:10px;">A Film From The Heart</div>
+          <div class="font-handwriting" style="font-size:clamp(30px,8vw,44px);color:#fff1f2;line-height:1.15;text-shadow:0 0 24px rgba(244,114,182,0.45);">Ek Baat Bolna Chahta Hoon 💖</div>
+        </div>
+
+        <div class="credit-block">
+          <div class="credit-role">Written &amp; Directed By</div>
+          <div class="credit-name">Dada</div>
+        </div>
+
+        <div class="credit-block">
+          <div class="credit-role">Queen of the Story</div>
+          <div class="credit-name is-rose">Bubu, Elsa</div>
+        </div>
+
+        <div class="credit-block">
+          <div class="credit-role">Lead Actor</div>
+          <div class="credit-name">Ritik</div>
+        </div>
+
+        <div class="credit-block">
+          <div class="credit-role">Story &amp; Concept</div>
+          <div class="credit-name">Ek Sachcha Dil 💖</div>
+        </div>
+
+        <div class="credit-block">
+          <div class="credit-role">Cinematography, Animation &amp; Editing</div>
+          <div class="credit-name" style="font-size:clamp(20px,5.2vw,26px);">Dada with Coding Magic</div>
+        </div>
+
+        <div class="credit-block">
+          <div class="credit-role">Music &amp; Sound</div>
+          <div class="credit-name" style="font-size:clamp(20px,5.2vw,26px);">Jeene Laga Hoon &amp; Soft Piano</div>
+        </div>
+
+        <div class="credit-block" style="margin-bottom:38px;">
+          <div class="credit-role">Special Thanks</div>
+          <div class="credit-name is-rose" style="font-size:clamp(20px,5.2vw,26px);">Har wo pal jo tumne diya</div>
+        </div>
+
+        <div style="width:96px;height:1px;background:linear-gradient(90deg,transparent,rgba(253,230,138,0.75),transparent);margin:4px auto 14px;"></div>
+        <div style="color:#fda4af;font-size:18px;letter-spacing:0.3em;margin-bottom:10px;">♡ ♥ ♡</div>
+
+        <div id="credits-end-card" class="credits-end-card">
+          <div class="font-serif-display" style="font-size:clamp(26px,7vw,36px);font-weight:700;color:#fef3c7;letter-spacing:0.04em;text-shadow:0 0 22px rgba(251,191,36,0.35);">The End…</div>
+          <div class="font-handwriting" style="font-size:clamp(22px,5.8vw,30px);color:#fecdd3;margin-top:6px;line-height:1.25;">Or Maybe Just Our Beginning ❤️</div>
+          <div style="margin-top:22px;display:flex;justify-content:center;">
+            <button id="btn-credits-replay-book" style="border-radius:9999px;backdrop-filter:blur(16px);border:1px solid rgba(254,240,138,0.72);box-shadow:inset 0 1px 1px rgba(255,255,255,0.65),0 8px 22px rgba(0,0,0,0.38);" class="liquid-btn px-6 py-2.5 rounded-full bg-amber-500/45 border border-amber-300/50 text-xs font-bold tracking-wider uppercase text-amber-50 cursor-pointer">
+              <span class="water-wave"></span>
+              <span class="relative z-10">↻ Replay Book</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2933,16 +3469,16 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       pageIndicator.textContent = "💖 For Someone Special";
       activeCard.onclick = () => goNext();
     } else if (currentPage === 1) {
-      pageIndicator.textContent = `📖 Page 1 of 21`;
+      pageIndicator.textContent = `📖 Page 1 of 28`;
       activeCard.onclick = null;
       const p1Next = document.getElementById('p1-swipe-next');
       if (p1Next) p1Next.onclick = (ev) => { ev.stopPropagation(); goNext(); };
       if (typeof bindLoveEnvelopeHandlers === 'function') bindLoveEnvelopeHandlers();
     } else if (currentPage < TOTAL_PAGES - 1) {
-      pageIndicator.textContent = `📖 Page ${currentPage} of 21`;
+      pageIndicator.textContent = `📖 Page ${currentPage} of 28`;
       activeCard.onclick = () => goNext();
     } else {
-      pageIndicator.textContent = "💌 Page 7 of 21";
+      pageIndicator.textContent = "💌 Page 7 of 28";
       activeCard.onclick = null;
       bindQuestionHandlers();
     }
@@ -3693,6 +4229,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
     btnYes.addEventListener('click', () => {
       questionAnsweredYes = true;
+      document.body.classList.add('in-animation-mode');
+      const _bsNow = document.getElementById('book-stage');
+      if (_bsNow) _bsNow.style.display = 'none';
       Sound.init(); Sound.yesBloom();
       openInfiniteMirrorPage();
       updateGlobalSwipeBackCue();
@@ -3711,7 +4250,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let mirrorCleanup = null;
 
   function openInfiniteMirrorPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -3736,7 +4277,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     if (typeof roseSilhouetteScreen !== 'undefined' && roseSilhouetteScreen) roseSilhouetteScreen.classList.remove('active');
     if (typeof couplePortraitScreen !== 'undefined' && couplePortraitScreen) couplePortraitScreen.classList.remove('active');
     if (mirrorCaptionEl) mirrorCaptionEl.style.opacity = '0';
-    pageIndicator.textContent = "Page 8 of 21";
+    pageIndicator.textContent = "Page 8 of 28";
     infiniteMirrorScreen.classList.add('active');
     startInfiniteMirror();
   }
@@ -4081,8 +4622,11 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       Sound.init();
       Sound.spatialSwipe16D();
       if (mirrorCleanup) { mirrorCleanup(); mirrorCleanup = null; }
+      document.body.classList.add('in-animation-mode');
+      const _bs89 = document.getElementById('book-stage');
+      if (_bs89) _bs89.style.display = 'none';
       infiniteMirrorScreen.classList.remove('active');
-      pageIndicator.textContent = "Page 9 of 21";
+      pageIndicator.textContent = "Page 9 of 28";
       geometryHeartScreen.classList.add('active');
       startGeometryHeart();
     });
@@ -4105,15 +4649,22 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   const btnLoveReplay = document.getElementById('btn-love-replay');
   let loveCleanup = null;
 
-  const songLyricsScreen = document.getElementById('song-lyrics-screen');
-  const songPhaseEl = document.getElementById('song-phase');
-  const songTerminalOutput = document.getElementById('song-terminal-output');
-  const btnSongToTulip = document.getElementById('btn-song-to-tulip');
-  const btnSongReplay = document.getElementById('btn-song-replay');
+  const SHAYARI_TOTAL = 7;
+  const shayariScreens = Array.from({ length: SHAYARI_TOTAL }, (_, i) => document.getElementById(`shayari-${i + 1}-screen`));
+  function hideAllShayariPages() {
+    document.querySelectorAll('.shayari-screen').forEach((el) => el.classList.remove('active'));
+  }
+  const songLyricsScreen = { classList: { remove: () => hideAllShayariPages(), add: () => openShayariPage(1) } };
+  const songPhaseEl = null;
+  const songTerminalOutput = null;
+  const btnSongToTulip = { classList: { remove: () => {}, add: () => {} } };
+  const btnSongReplay = null;
   let songCleanup = null;
 
   function openLoveHeartPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -4128,13 +4679,16 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     songLyricsScreen.classList.remove('active');
     btnToTulip.classList.remove('next-tulip-ready');
     btnSongToTulip.classList.remove('next-tulip-ready');
-    pageIndicator.textContent = "Page 10 of 21";
+    pageIndicator.textContent = "Page 10 of 28";
     loveHeartScreen.classList.add('active');
     startLoveHeart();
   }
 
-  function openSongLyricsPage() {
+  function openShayariPage(idx) {
+    idx = Math.max(1, Math.min(SHAYARI_TOTAL, idx || 1));
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -4147,15 +4701,26 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     if (loveCleanup) { loveCleanup(); loveCleanup = null; }
     geometryHeartScreen.classList.remove('active');
     loveHeartScreen.classList.remove('active');
+    hideAllShayariPages();
     btnToTulip.classList.remove('next-tulip-ready');
     btnLoveToSong.classList.remove('next-tulip-ready');
-    pageIndicator.textContent = "Page 11 of 21";
-    songLyricsScreen.classList.add('active');
-    startSongLyrics();
+    const pageNo = 10 + idx;
+    pageIndicator.textContent = `Page ${pageNo} of 28`;
+    const targetScreen = document.getElementById(`shayari-${idx}-screen`);
+    if (targetScreen) {
+      targetScreen.classList.add('active');
+      const card = targetScreen.querySelector('.shayari-card');
+      if (card) card.scrollTop = 0;
+    }
+  }
+  function openSongLyricsPage() {
+    openShayariPage(1);
   }
 
   function openPurpleTulipPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     Sound.init();
     Sound.spatialSwipe16D();
     if (geoCleanup) { geoCleanup(); geoCleanup = null; }
@@ -4169,7 +4734,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     btnSongToTulip.classList.remove('next-tulip-ready');
     romanticCard.style.opacity = '0';
     romanticCard.style.transform = 'translateY(16px)';
-    pageIndicator.textContent = "Page 12 of 21";
+    pageIndicator.textContent = "Page 18 of 28";
     finaleScreen.classList.add('active');
     startThreeRose();
   }
@@ -4186,11 +4751,29 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     startLoveHeart();
   });
 
-  btnSongToTulip.addEventListener('click', openPurpleTulipPage);
-  btnSongReplay.addEventListener('click', () => {
-    Sound.init(); Sound.spatialSwipe16D();
-    startSongLyrics();
-  });
+  for (let i = 1; i <= SHAYARI_TOTAL; i++) {
+    const nextBtn = document.getElementById(`btn-shayari-next-${i}`);
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (i < SHAYARI_TOTAL) openShayariPage(i + 1);
+        else openPurpleTulipPage();
+      });
+    }
+    const shSec = document.getElementById(`shayari-${i}-screen`);
+    if (shSec) {
+      let shSwipeX = null;
+      shSec.addEventListener('touchstart', (e) => { shSwipeX = e.touches[0].clientX; }, { passive: true });
+      shSec.addEventListener('touchend', (e) => {
+        if (shSwipeX === null) return;
+        const dx = e.changedTouches[0].clientX - shSwipeX;
+        shSwipeX = null;
+        if (dx < -45) {
+          if (i < SHAYARI_TOTAL) openShayariPage(i + 1);
+          else openPurpleTulipPage();
+        }
+      }, { passive: true });
+    }
+  }
 
   // Swipe left on Page 7 -> Page 8
   let geoSwipeX = null;
@@ -4212,15 +4795,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     if (dx < -45) openSongLyricsPage();
   }, { passive: true });
 
-  // Swipe left on Page 9 -> Page 10
-  let songSwipeX = null;
-  songLyricsScreen.addEventListener('touchstart', (e) => { songSwipeX = e.touches[0].clientX; }, { passive: true });
-  songLyricsScreen.addEventListener('touchend', (e) => {
-    if (songSwipeX === null) return;
-    const dx = e.changedTouches[0].clientX - songSwipeX;
-    songSwipeX = null;
-    if (dx < -45) openPurpleTulipPage();
-  }, { passive: true });
+  // Shayari swipe listeners are wired per page above
 
   // =========================================================
   // 3.6 PAGE 9: BIG ACCURATE MULTILINGUAL (LATIN-SCRIPT) RED HEART
@@ -4441,44 +5016,170 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     buildLayout();
     window.addEventListener('resize', buildLayout);
 
-    const EDGE_DUR = 3.0;   // Phase 1: Pure stepped horizontal word outline builds both lobes -> bottom tip
-    const FILL_START = 2.2; // Phase 2: Interior fills densely with zero holes
-    const FILL_DUR = 3.5;
-    const TOTAL_DUR = FILL_START + FILL_DUR + 0.5;
+    const EDGE_DUR = 3.8;   // Phase 1: Outline words write smoothly with 3-word golden-silver staircase glow
+    const FILL_START = 3.6; // Phase 2: Interior words continue the sliding 3-word golden-silver trail
+    const FILL_DUR = 5.4;
+    const WORDS_END = FILL_START + FILL_DUR; // All words finished
+    const GLOW_DUR = 1.6;   // Phase 3: Full-heart glow-up + water-flow ripple erupts outward
+    const TOTAL_DUR = WORDS_END + GLOW_DUR;
+
+    // Precompute tiny drifting water-flow mist/droplet particles around the heart edge
+    const flowRng = mulberry32(77);
+    const flowDrops = [];
+    for (let i = 0; i < 64; i++) {
+      flowDrops.push({
+        t: (i / 64) * Math.PI * 2 + (flowRng() - 0.5) * 0.12,
+        speed: 0.22 + flowRng() * 0.22,
+        phase: flowRng(),
+        size: 1.2 + flowRng() * 2.2,
+        wobble: flowRng() * Math.PI * 2,
+        tint: flowRng() < 0.55 ? 'rgba(255, 248, 220,' : (flowRng() < 0.65 ? 'rgba(253, 224, 71,' : 'rgba(226, 232, 240,')
+      });
+    }
+
+    function drawWaterRippleHeart(cx, cy, baseScale, expand, alpha, time, wavePhase, lineW, colorStr) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.strokeStyle = colorStr;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = lineW;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      const segs = 160;
+      for (let i = 0; i <= segs; i++) {
+        const theta = (i / segs) * Math.PI * 2;
+        const [hx, hy] = heartXY(theta);
+        const ripple = 1 + Math.sin(theta * 10 - time * 4.2 + wavePhase) * 0.022
+                         + Math.cos(theta * 6 + time * 2.8 + wavePhase * 1.3) * 0.014;
+        const rScale = baseScale * expand * ripple;
+        const px = cx + hx * rScale;
+        const py = cy + hy * rScale;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawTokenWithStaircase(tk, isEdge, distFromHead, isAllDone, glowProgress, shimmerPhase) {
+      ctx.font = `${isEdge ? 800 : 700} ${tk.fSize.toFixed(1)}px ${tk.fontName}`;
+      if (!isAllDone && distFromHead === 0) {
+        // Step 1 (newest word): 100% bright golden-silver flash
+        ctx.shadowColor = '#fde68a';
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = '#fffdf2';
+        ctx.globalAlpha = 1;
+      } else if (!isAllDone && distFromHead === 1) {
+        // Step 2 (1 word behind): slightly dimmer golden-silver
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 9;
+        ctx.fillStyle = '#fde68a';
+        ctx.globalAlpha = 0.98;
+      } else if (!isAllDone && distFromHead === 2) {
+        // Step 3 (2 words behind): softer warm gold fade
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.55)';
+        ctx.shadowBlur = 4;
+        ctx.fillStyle = '#e5b869';
+        ctx.globalAlpha = 0.95;
+      } else if (isAllDone && glowProgress > 0) {
+        // Full-heart radiant glow-up after every word is written
+        const wave = 0.5 + 0.5 * Math.sin(shimmerPhase);
+        const amt = glowProgress * (0.58 + 0.42 * wave);
+        ctx.shadowColor = wave > 0.5 ? '#fde68a' : '#f59e0b';
+        ctx.shadowBlur = 4 + 12 * amt;
+        ctx.fillStyle = wave > 0.62 ? '#fffbeb' : (wave > 0.3 ? '#fde68a' : '#ffb899');
+        ctx.globalAlpha = 0.94 + 0.06 * amt;
+      } else {
+        // 4th word and earlier: normal base heart word color (no highlight)
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = tk.color;
+        ctx.globalAlpha = isEdge ? 0.96 : 0.92;
+      }
+      ctx.fillText(tk.text, tk.x, tk.y);
+    }
 
     const startTime = performance.now();
     let rafId = null;
     let markedComplete = false;
     let switchedBadge = false;
+    let switchedGlowBadge = false;
 
     function drawFrame(now) {
       const elapsed = (now - startTime) / 1000;
       const edgeProg = Math.min(1, Math.max(0, elapsed / EDGE_DUR));
       const fillProg = Math.min(1, Math.max(0, (elapsed - FILL_START) / FILL_DUR));
+      const isAllDone = elapsed >= WORDS_END;
+      const afterDone = Math.max(0, elapsed - WORDS_END);
+      const glowProg = Math.min(1, afterDone / GLOW_DUR);
+      const easeGlow = 1 - Math.pow(1 - glowProg, 3);
 
-      if (elapsed >= FILL_START && !switchedBadge && !markedComplete) {
+      if (elapsed >= FILL_START && !switchedBadge && !isAllDone) {
         switchedBadge = true;
         lovePhaseEl.textContent = "Page 10 • Filling With Love...";
+      }
+      if (isAllDone && !switchedGlowBadge && !markedComplete) {
+        switchedGlowBadge = true;
+        lovePhaseEl.textContent = "Page 10 • Golden Glow & Ripples...";
       }
 
       // Deep velvet dark room behind the "doorway"
       ctx.fillStyle = '#060208';
       ctx.fillRect(0, 0, W, H);
 
-      // Soft crimson atmospheric depth glow (creates the "2 meters behind glass" illusion)
-      const glowA = Math.min(1, elapsed / 2.2) * 0.28;
-      const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 1.85);
-      bg.addColorStop(0, `rgba(255, 32, 46, ${glowA.toFixed(3)})`);
-      bg.addColorStop(0.45, `rgba(125, 14, 34, ${(glowA * 0.45).toFixed(3)})`);
+      // Soft crimson -> warm golden atmospheric depth glow
+      const baseGlowA = Math.min(1, elapsed / 2.2) * 0.28 + easeGlow * 0.20;
+      const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * (1.85 + easeGlow * 0.35));
+      if (easeGlow > 0.05) {
+        bg.addColorStop(0, `rgba(255, 224, 150, ${(0.22 * easeGlow).toFixed(3)})`);
+        bg.addColorStop(0.28, `rgba(255, 48, 56, ${baseGlowA.toFixed(3)})`);
+      } else {
+        bg.addColorStop(0, `rgba(255, 32, 46, ${baseGlowA.toFixed(3)})`);
+      }
+      bg.addColorStop(0.55, `rgba(125, 14, 34, ${(baseGlowA * 0.42).toFixed(3)})`);
       bg.addColorStop(1, 'rgba(6, 2, 8, 0)');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
+      // Water-flow liquid ripples radiating outward from ALL sides of the completed heart
+      if (afterDone > 0.05) {
+        const flowTime = afterDone;
+        const rippleCount = 4;
+        for (let r = 0; r < rippleCount; r++) {
+          const cycle = ((flowTime * 0.36 + r / rippleCount) % 1);
+          const expand = 1.01 + cycle * 0.68;
+          const fade = Math.sin(cycle * Math.PI) * (1 - cycle * 0.38) * Math.min(1, flowTime / 0.65);
+          // Outer silver-gold crest
+          drawWaterRippleHeart(cx, cy, scale, expand, fade * 0.68, elapsed, r * 1.7, 2.2 - cycle * 1.2, r % 2 === 0 ? '#fef3c7' : '#e2e8f0');
+          // Soft trailing liquid halo
+          drawWaterRippleHeart(cx, cy, scale, expand - 0.025, fade * 0.34, elapsed, r * 1.7 + 0.6, 5.5 - cycle * 2.5, 'rgba(251, 191, 36, 0.7)');
+        }
+
+        // Delicate luminous droplets flowing outward around the heart silhouette
+        ctx.save();
+        for (let i = 0; i < flowDrops.length; i++) {
+          const d = flowDrops[i];
+          const cyc = ((flowTime * d.speed + d.phase) % 1);
+          const distExp = 1.02 + cyc * 0.62;
+          const theta = d.t + Math.sin(elapsed * 1.8 + d.wobble) * 0.06;
+          const [hx, hy] = heartXY(theta);
+          const px = cx + hx * scale * distExp;
+          const py = cy + hy * scale * distExp;
+          const da = Math.sin(cyc * Math.PI) * Math.min(1, flowTime / 0.8) * 0.82;
+          ctx.fillStyle = `${d.tint}${da.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, d.size * (0.7 + 0.5 * (1 - cyc)), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       // Subtle living heartbeat pulse once complete
       let pulse = 1;
-      if (elapsed > TOTAL_DUR) {
-        const pt = (elapsed - TOTAL_DUR) * 1.15;
-        pulse = 1 + Math.max(0, Math.sin(pt * Math.PI * 2)) * 0.016;
+      if (isAllDone) {
+        const pt = afterDone * 1.15;
+        pulse = 1 + Math.max(0, Math.sin(pt * Math.PI * 2)) * 0.018;
       }
 
       ctx.save();
@@ -4488,28 +5189,30 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      // Draw stepped horizontal edge words first (pure word outline!)
+      // Build unified sequential index so the 3-word golden-silver staircase flows cleanly
+      // from outline words into interior fill words without double highlights
       const eCount = Math.floor(edgeProg * edgeTokens.length);
+      const fCount = Math.floor(fillProg * fillTokens.length);
+      const totalDrawn = eCount + fCount;
+      const headSeq = totalDrawn - 1;
+
       for (let i = 0; i < eCount; i++) {
         const tk = edgeTokens[i];
-        const age = edgeProg < 1 ? Math.min(1, (eCount - i) / 3) : 1;
-        ctx.globalAlpha = 0.98 * age;
-        ctx.font = `800 ${tk.fSize.toFixed(1)}px ${tk.fontName}`;
-        ctx.fillStyle = tk.color;
-        ctx.fillText(tk.text, tk.x, tk.y);
+        const distFromHead = headSeq - i;
+        const shPhase = elapsed * 3.8 - (tk.y * 0.025 + Math.abs(tk.x - cx) * 0.015);
+        drawTokenWithStaircase(tk, true, distFromHead, isAllDone, easeGlow, shPhase);
       }
 
-      // Draw dense interior fill words (zero blank holes!)
-      const fCount = Math.floor(fillProg * fillTokens.length);
       for (let i = 0; i < fCount; i++) {
         const tk = fillTokens[i];
-        const age = fillProg < 1 ? Math.min(1, (fCount - i) / 4) : 1;
-        ctx.globalAlpha = 0.95 * age;
-        ctx.font = `700 ${tk.fSize.toFixed(1)}px ${tk.fontName}`;
-        ctx.fillStyle = tk.color;
-        ctx.fillText(tk.text, tk.x, tk.y);
+        const seqIdx = eCount + i;
+        const distFromHead = headSeq - seqIdx;
+        const shPhase = elapsed * 3.8 - (tk.y * 0.025 + Math.abs(tk.x - cx) * 0.015);
+        drawTokenWithStaircase(tk, false, distFromHead, isAllDone, easeGlow, shPhase);
       }
 
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
       ctx.restore();
 
       // Subtle doorway depth vignette around outer edges of screen
@@ -4539,7 +5242,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   // =========================================================
   // 3.7 PAGE 10: VS CODE PYTHON SONG LYRICS TYPING (song.py)
   // =========================================================
-  function startSongLyrics() {
+  function startSongLyrics() { return;
     if (songCleanup) { songCleanup(); songCleanup = null; }
     btnSongToTulip.classList.remove('next-tulip-ready');
     songPhaseEl.textContent = "Page 11 • Playing Lyrics...";
@@ -4694,25 +5397,83 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       ctx.stroke();
     }
 
-    function drawFlowerOfLife(cx, cy, cellR, rings, alpha, color, lineW) {
-      if (alpha <= 0.01) return;
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.lineWidth = lineW;
+    // Build ordered ring-by-ring list of Flower of Life centers (center outward, clockwise angle)
+    function buildFlowerCenters(cx, cy, cellR, rings) {
       const maxDist = rings * cellR * 1.05;
+      const list = [];
       for (let q = -rings; q <= rings; q++) {
         for (let r = -rings; r <= rings; r++) {
           const x = cx + cellR * (q + r * 0.5);
           const y = cy + cellR * (r * Math.sqrt(3) / 2);
-          if (Math.hypot(x - cx, y - cy) <= maxDist) {
-            ctx.beginPath();
-            ctx.arc(x, y, cellR, 0, Math.PI * 2);
-            ctx.stroke();
+          const dist = Math.hypot(x - cx, y - cy);
+          if (dist <= maxDist) {
+            list.push({ x, y, dist, ang: Math.atan2(y - cy, x - cx) });
           }
         }
       }
+      list.sort((a, b) => {
+        const ringA = Math.round(a.dist / (cellR * 0.45));
+        const ringB = Math.round(b.dist / (cellR * 0.45));
+        if (ringA !== ringB) return ringA - ringB;
+        return a.ang - b.ang;
+      });
+      return list;
+    }
+
+    function drawFlowerOfLifeProgressive(cx, cy, cellR, rings, progress, strokeColor, lineW, baseAlpha = 1, showPenTip = false, tipColor = '#fff7ed') {
+      if (progress <= 0.005 || baseAlpha <= 0.01) return;
+      const centers = buildFlowerCenters(cx, cy, cellR, rings);
+      const n = centers.length;
+      if (!n) return;
+
+      // Stagger each circle so every arc visibly traces & connects ring-by-ring
+      const drawWindow = 0.24; // fraction of total phase each individual circle takes to trace
+      const span = 1 - drawWindow;
+      ctx.save();
+      ctx.strokeStyle = strokeColor;
+      ctx.globalAlpha = baseAlpha;
+      ctx.lineWidth = lineW;
+      ctx.lineCap = 'round';
+
+      let lastTip = null;
+      for (let i = 0; i < n; i++) {
+        const c = centers[i];
+        const tStart = (i / Math.max(1, n - 1)) * span;
+        const localP = clamp01((progress - tStart) / drawWindow);
+        if (localP <= 0) continue;
+        const easedP = 1 - Math.pow(1 - localP, 2);
+        const startAng = c.ang - Math.PI * 0.5;
+        const endAng = startAng + Math.PI * 2 * easedP;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, cellR, startAng, endAng);
+        ctx.stroke();
+
+        if (showPenTip && localP > 0.04 && localP < 0.98) {
+          lastTip = {
+            x: c.x + Math.cos(endAng) * cellR,
+            y: c.y + Math.sin(endAng) * cellR
+          };
+          ctx.save();
+          ctx.fillStyle = tipColor;
+          ctx.globalAlpha = Math.min(1, baseAlpha * 1.15);
+          ctx.beginPath();
+          ctx.arc(lastTip.x, lastTip.y, Math.max(1.3, lineW * 1.5), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
       ctx.restore();
+    }
+
+    function drawFlowerOfLife(cx, cy, cellR, rings, alpha, color, lineW) {
+      drawFlowerOfLifeProgressive(cx, cy, cellR, rings, 1, color, lineW, alpha, false);
+    }
+
+    function getHeartPoint(cx, cy, scale, offsetY, frac) {
+      const t = frac * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: cx + x * scale, y: cy + offsetY + y * scale };
     }
 
     function drawFiligreeSpiral(cx, cy, dir, unit, progress) {
@@ -4781,7 +5542,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     }
 
     const startTime = performance.now();
-    const TOTAL_DRAW_SEC = 16.5;
+    const TOTAL_DRAW_SEC = 21.0;
     let rafId = null;
     let readyFlag = false;
 
@@ -4794,11 +5555,12 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       const p = clamp01(elapsed / TOTAL_DRAW_SEC);
 
       // Update status label
-      if (p < 0.15) geoPhaseEl.textContent = 'Page 9 • Radial Light & Waves...';
-      else if (p < 0.34) geoPhaseEl.textContent = 'Page 9 • Flower of Life Lattice...';
-      else if (p < 0.52) geoPhaseEl.textContent = 'Page 9 • Sculpting Heart...';
-      else if (p < 0.72) geoPhaseEl.textContent = 'Page 9 • Golden Geometry Mesh...';
-      else if (p < 0.88) geoPhaseEl.textContent = 'Page 9 • Filigree & Inner Heart...';
+      if (p < 0.12) geoPhaseEl.textContent = 'Page 9 • Radial Light & Waves...';
+      else if (p < 0.28) geoPhaseEl.textContent = 'Page 9 • Flower of Life Lattice...';
+      else if (p < 0.42) geoPhaseEl.textContent = 'Page 9 • Sculpting Heart...';
+      else if (p < 0.65) geoPhaseEl.textContent = 'Page 9 • Weaving Golden Mesh...';
+      else if (p < 0.84) geoPhaseEl.textContent = 'Page 9 • Drawing Inner Heart & Rosette...';
+      else if (p < 0.94) geoPhaseEl.textContent = 'Page 9 • Filigree & Sacred Sparkles...';
       else geoPhaseEl.textContent = 'Page 9 Complete • Tap for Next Page 🌷';
 
       if (p >= 0.92 && !readyFlag) {
@@ -4900,7 +5662,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
         ctx.beginPath();
         ctx.arc(cx, cy, unit * 1.04, 0, Math.PI * 2);
         ctx.clip();
-        drawFlowerOfLife(cx, cy, unit * 0.23, 5, 0.30 * s2, PINK, 0.9);
+        drawFlowerOfLifeProgressive(cx, cy, unit * 0.23, 5, s2, PINK, 0.9, 0.30, false);
         ctx.restore();
 
         // Horizontal axis crosshair ticks
@@ -4919,7 +5681,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       // Stage 3: Bold layered glowing Heart outline & interior
       const heartScale = unit / 17.5;
       const heartOffsetY = unit * 0.04;
-      const s3 = easeOut(clamp01((p - 0.26) / 0.22));
+      const s3 = easeOut(clamp01((p - 0.22) / 0.19));
       if (s3 > 0) {
         ctx.save();
         ctx.shadowColor = ROSE_MID;
@@ -4956,54 +5718,101 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
         }
       }
 
-      // Stage 4: Golden Flower of Life lattice clipped cleanly INSIDE the heart
-      const s4 = easeOut(clamp01((p - 0.44) / 0.22));
+      // Stage 4: Golden-Orange Flower of Life mesh weaves stroke-by-stroke INSIDE the heart
+      const s4 = clamp01((p - 0.40) / 0.26);
       if (s4 > 0) {
         ctx.save();
         buildHeartPath(cx, cy, heartScale * 0.92, heartOffsetY);
         ctx.clip();
-        drawFlowerOfLife(cx, cy, unit * 0.135, 7, 0.78 * s4, GOLD, 0.95);
-        drawFlowerOfLife(cx, cy, unit * 0.135, 4, 0.42 * s4, GOLD_DARK, 0.7);
+        // Warm yellow-to-gold-to-orange gradient for rich depth while weaving
+        const meshGrad = ctx.createRadialGradient(cx, cy, unit * 0.04, cx, cy, unit * 0.92);
+        meshGrad.addColorStop(0, '#fef08a');
+        meshGrad.addColorStop(0.45, '#f59e0b');
+        meshGrad.addColorStop(0.82, '#d97706');
+        meshGrad.addColorStop(1, '#ea580c');
+        // Deep amber-orange under-lattice traces just behind
+        drawFlowerOfLifeProgressive(cx, cy, unit * 0.135, 5, clamp01((s4 - 0.04) / 0.96), '#9a3412', 0.75, 0.46, false);
+        // Primary bright golden-orange sacred geometry mesh draws every circle & corner live
+        drawFlowerOfLifeProgressive(cx, cy, unit * 0.135, 7, s4, meshGrad, 1.05, 0.88, true, '#fef9c3');
         ctx.restore();
       }
 
-      // Stage 5: Nested Golden & Crimson Inner Heart + White Star Rosette core
-      const s5 = easeOut(clamp01((p - 0.60) / 0.16));
-      if (s5 > 0) {
-        ctx.save();
-        buildHeartPath(cx, cy, heartScale * 0.50 * (0.75 + 0.25 * s5), heartOffsetY + unit * 0.02);
-        ctx.fillStyle = `rgba(122, 24, 52, ${0.92 * s5})`;
-        ctx.fill();
-        ctx.lineWidth = Math.max(2.2, unit * 0.026);
-        ctx.strokeStyle = GOLD;
-        ctx.stroke();
+      // Stage 5: Inner Golden Heart traces stroke-by-stroke, fills smoothly, then inner Pink Rosette weaves circle-by-circle!
+      const s5Outline = easeOut(clamp01((p - 0.63) / 0.11));
+      const s5Fill = easeOut(clamp01((p - 0.70) / 0.08));
+      const s5Rosette = clamp01((p - 0.71) / 0.16);
+      const innerScale = heartScale * 0.50;
+      const innerOffY = heartOffsetY + unit * 0.02;
 
-        // Inner radiant sacred rosette
-        ctx.clip();
-        drawFlowerOfLife(cx, cy + unit * 0.02, unit * 0.11, 3, 0.85 * s5, PINK_SOFT, 0.8);
+      if (s5Outline > 0) {
+        // Soft deep-crimson interior reveal after outline wraps around
+        if (s5Fill > 0) {
+          ctx.save();
+          buildHeartPath(cx, cy, innerScale, innerOffY);
+          const inBg = ctx.createRadialGradient(cx, cy + innerOffY, unit * 0.02, cx, cy + innerOffY, unit * 0.52);
+          inBg.addColorStop(0, `rgba(148, 28, 62, ${0.94 * s5Fill})`);
+          inBg.addColorStop(1, `rgba(74, 14, 34, ${0.94 * s5Fill})`);
+          ctx.fillStyle = inBg;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Inner radiant sacred rosette weaves stroke-by-stroke inside the inner heart
+        if (s5Rosette > 0) {
+          ctx.save();
+          buildHeartPath(cx, cy, innerScale * 0.96, innerOffY);
+          ctx.clip();
+          const innerGrad = ctx.createRadialGradient(cx, cy + innerOffY, unit * 0.02, cx, cy + innerOffY, unit * 0.45);
+          innerGrad.addColorStop(0, '#fff5f7');
+          innerGrad.addColorStop(0.55, '#ffd4dc');
+          innerGrad.addColorStop(1, '#f9a8d4');
+          drawFlowerOfLifeProgressive(cx, cy + innerOffY, unit * 0.11, 3, s5Rosette, innerGrad, 0.88, 0.90, true, '#ffffff');
+          ctx.restore();
+        }
+
+        // Trace the golden-orange inner heart outline live with glowing pen tip
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 10 * s5Outline;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = Math.max(2.2, unit * 0.026);
+        traceHeartPartial(cx, cy, innerScale, innerOffY, s5Outline);
+        ctx.shadowBlur = 0;
+        if (s5Outline > 0.02 && s5Outline < 0.99) {
+          const tip = getHeartPoint(cx, cy, innerScale, innerOffY, s5Outline);
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath();
+          ctx.arc(tip.x, tip.y, Math.max(2.4, unit * 0.026), 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
 
-        // Center glowing pulse star
-        const pulse = 0.85 + 0.15 * Math.sin(elapsed * 3.5);
-        const coreGrad = ctx.createRadialGradient(cx, cy + unit * 0.02, 1, cx, cy + unit * 0.02, unit * 0.24 * pulse);
-        coreGrad.addColorStop(0, `rgba(255, 240, 245, ${0.92 * s5})`);
-        coreGrad.addColorStop(0.35, `rgba(242, 160, 174, ${0.42 * s5})`);
-        coreGrad.addColorStop(1, 'rgba(20, 8, 26, 0)');
-        ctx.fillStyle = coreGrad;
-        ctx.beginPath();
-        ctx.arc(cx, cy + unit * 0.02, unit * 0.24 * pulse, 0, Math.PI * 2);
-        ctx.fill();
+        // Center glowing pulse star softly blooms as the inner rosette connects
+        const coreA = easeOut(clamp01((p - 0.78) / 0.10));
+        if (coreA > 0) {
+          const pulse = 0.85 + 0.15 * Math.sin(elapsed * 3.5);
+          const coreGrad = ctx.createRadialGradient(cx, cy + innerOffY, 1, cx, cy + innerOffY, unit * 0.24 * pulse);
+          coreGrad.addColorStop(0, `rgba(255, 240, 245, ${0.90 * coreA})`);
+          coreGrad.addColorStop(0.35, `rgba(242, 160, 174, ${0.38 * coreA})`);
+          coreGrad.addColorStop(1, 'rgba(20, 8, 26, 0)');
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy + innerOffY, unit * 0.24 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       // Stage 6: Symmetrical golden filigree spirals along left & right wings
-      const s6 = easeOut(clamp01((p - 0.72) / 0.16));
+      const s6 = easeOut(clamp01((p - 0.82) / 0.12));
       if (s6 > 0) {
         drawFiligreeSpiral(cx, cy, -1, unit, s6);
         drawFiligreeSpiral(cx, cy, 1, unit, s6);
       }
 
       // Stage 7: Floating sacred geometry polygons & shimmering stardust
-      const s7 = easeOut(clamp01((p - 0.82) / 0.18));
+      const s7 = easeOut(clamp01((p - 0.87) / 0.13));
       if (s7 > 0) {
         const glyphs = [
           { x: cx, y: cy - unit * 1.48, r: unit * 0.085, sides: 3, color: GOLD },
@@ -5911,7 +6720,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let lilyCleanup = null;
 
   function openSpiderLilyPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -5930,7 +6741,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     finaleScreen.classList.remove('active');
     lilyCard.style.opacity = '0';
     lilyCard.style.transform = 'translateY(16px)';
-    pageIndicator.textContent = "Page 13 of 21";
+    pageIndicator.textContent = "Page 19 of 28";
     spiderLilyScreen.classList.add('active');
     startSpiderLily();
   }
@@ -6504,11 +7315,11 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       ctx.fillText('No. 02  SPIDER LILY', 16, Math.max(102, H * 0.12 + 14));
       ctx.restore();
 
-      if (t < 1.45) lilyPhaseEl.textContent = 'Page 13 • Growing From Water… 🌺';
-      else if (t < 4.5) lilyPhaseEl.textContent = 'Page 13 • Blooming Spider Lily…';
-      else if (t < 8.6) lilyPhaseEl.textContent = 'Page 13 • Midnight Garden Awakens…';
-      else if (t < 12.6) lilyPhaseEl.textContent = 'Page 13 • Melting Into Ripples…';
-      else lilyPhaseEl.textContent = 'Page 13 • Forever Yours 🌺';
+      if (t < 1.45) lilyPhaseEl.textContent = 'Page 19 • Growing From Water… 🌺';
+      else if (t < 4.5) lilyPhaseEl.textContent = 'Page 19 • Blooming Spider Lily…';
+      else if (t < 8.6) lilyPhaseEl.textContent = 'Page 19 • Midnight Garden Awakens…';
+      else if (t < 12.6) lilyPhaseEl.textContent = 'Page 19 • Melting Into Ripples…';
+      else lilyPhaseEl.textContent = 'Page 19 • Forever Yours 🌺';
 
       if (totalElapsed >= 5.0 && !cardShown) {
         cardShown = true;
@@ -6566,7 +7377,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   armorBustImg.src = ARMOR_BUST_SRC;
 
   function openArmorPortraitPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
     if (typeof bouquetScreen !== 'undefined' && bouquetScreen) bouquetScreen.classList.remove('active');
     if (mirrorCleanup) { mirrorCleanup(); mirrorCleanup = null; }
@@ -6596,7 +7409,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       armorCard.style.opacity = '0';
       armorCard.style.transform = 'translateY(1rem)';
     }
-    pageIndicator.textContent = "Page 19 of 21";
+    pageIndicator.textContent = "Page 25 of 28";
     armorPortraitScreen.classList.add('active');
     startArmorPortrait();
   }
@@ -6632,9 +7445,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       const t = (now - startT) / 1000;
 
       if (armorPhaseEl) {
-        if (t < 4.5) armorPhaseEl.textContent = "Page 19 • Drawing Silver Ink Lines...";
-        else if (t < 7.6) armorPhaseEl.textContent = "Page 19 • Teal & Cyan Glow Bloom...";
-        else armorPhaseEl.textContent = "Page 19 • She Called It Armor 🛡️";
+        if (t < 4.5) armorPhaseEl.textContent = "Page 25 • Drawing Silver Ink Lines...";
+        else if (t < 7.6) armorPhaseEl.textContent = "Page 25 • Teal & Cyan Glow Bloom...";
+        else armorPhaseEl.textContent = "Page 25 • She Called It Armor 🛡️";
       }
 
       // Deep midnight navy-black backdrop matching 27845.mp4
@@ -6770,7 +7583,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let fwCleanup = null;
 
   function openFireworksPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     Sound.init();
     Sound.spatialSwipe16D();
     const fwScreen = document.getElementById('fireworks-screen');
@@ -6779,7 +7594,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       fwCard.style.opacity = '0';
       fwCard.style.transform = 'translateY(1rem)';
     }
-    pageIndicator.textContent = "Page 20 of 21";
+    pageIndicator.textContent = "Page 26 of 28";
     if (fwScreen) fwScreen.classList.add('active');
     startFireworksShow();
   }
@@ -7037,11 +7852,11 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       const lightWave = smoothstep(0.15, 2.8, t); // 0 edges dark -> 1 all center lit!
 
       if (phaseEl) {
-        if (t < 2.8) phaseEl.textContent = "Page 20 • Lighting Poles Left & Right...";
-        else if (t < 4.8) phaseEl.textContent = "Page 20 • Ready For Launch... ✨";
-        else if (t < 6.4) phaseEl.textContent = "Page 20 • Launching Sky Rocket...";
-        else if (t < 11.8) phaseEl.textContent = "Page 20 • Grand Chrysanthemum Finale 🎆";
-        else phaseEl.textContent = "Page 20 • Forever & Always 🎆💖";
+        if (t < 2.8) phaseEl.textContent = "Page 26 • Lighting Poles Left & Right...";
+        else if (t < 4.8) phaseEl.textContent = "Page 26 • Ready For Launch... ✨";
+        else if (t < 6.4) phaseEl.textContent = "Page 26 • Launching Sky Rocket...";
+        else if (t < 11.8) phaseEl.textContent = "Page 26 • Grand Chrysanthemum Finale 🎆";
+        else phaseEl.textContent = "Page 26 • Forever & Always 🎆💖";
       }
 
       // Launch hero grand rocket right after bridge lights meet at center!
@@ -7341,7 +8156,14 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   }
 
   function stopAllPageAnimations() {
+    if (questionAnsweredYes) {
+      document.body.classList.add('in-animation-mode');
+      const _bsLock = document.getElementById('book-stage');
+      if (_bsLock) _bsLock.style.display = 'none';
+    }
     if (typeof stCleanup !== 'undefined' && stCleanup) { stCleanup(); stCleanup = null; }
+    if (typeof creditsCleanup !== 'undefined' && creditsCleanup) { creditsCleanup(); creditsCleanup = null; }
+    const _crScr = document.getElementById('credits-screen'); if (_crScr) _crScr.classList.remove('active');
     const _stScr = document.getElementById('seasons-tree-screen'); if (_stScr) _stScr.classList.remove('active');
     const cleanups = [
       'mirrorCleanup', 'geoCleanup', 'loveCleanup', 'songCleanup', 'threeCleanup',
@@ -7366,53 +8188,47 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
   function resetWholeBook() {
     questionAnsweredYes = false;
-    stopAllPageAnimations();
-    if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
-    if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
-    Sound.init(); Sound.spatialSwipe16D();
-    if (typeof blindfoldRoseScreen !== 'undefined') blindfoldRoseScreen.classList.remove('active');
-    if (typeof bfCard !== 'undefined') {
-      bfCard.style.opacity = '0';
-      bfCard.style.transform = 'translateY(1rem)';
+    isTransitioning = false;
+    document.body.classList.remove('in-animation-mode');
+    try { stopAllPageAnimations(); } catch (_) {}
+    document.querySelectorAll("section[id$='-screen']").forEach((el) => el.classList.remove('active'));
+    try { Sound.init(); Sound.spatialSwipe16D(); } catch (_) {}
+
+    const resetCard = (el) => {
+      if (el && el.style) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(1rem)';
+      }
+    };
+    try { if (typeof bfCard !== 'undefined') resetCard(bfCard); } catch (_) {}
+    try { if (typeof roseSilCard !== 'undefined') resetCard(roseSilCard); } catch (_) {}
+    try { if (typeof portraitCard !== 'undefined') resetCard(portraitCard); } catch (_) {}
+    try { if (typeof catCard !== 'undefined') resetCard(catCard); } catch (_) {}
+    try { if (typeof romanticCard !== 'undefined') resetCard(romanticCard); } catch (_) {}
+    try { if (typeof lilyCard !== 'undefined') resetCard(lilyCard); } catch (_) {}
+    try { if (typeof btnToTulip !== 'undefined' && btnToTulip) btnToTulip.classList.remove('next-tulip-ready'); } catch (_) {}
+    try { if (typeof btnLoveToSong !== 'undefined' && btnLoveToSong) btnLoveToSong.classList.remove('next-tulip-ready'); } catch (_) {}
+    try { if (typeof btnSongToTulip !== 'undefined' && btnSongToTulip) btnSongToTulip.classList.remove('next-tulip-ready'); } catch (_) {}
+
+    try { refreshDynamicSession(); } catch (_) {}
+    try { resetFoldState(); } catch (_) {}
+
+    const _bs = document.getElementById('book-stage');
+    if (_bs) {
+      _bs.style.display = 'flex';
+      _bs.style.visibility = 'visible';
+      _bs.style.opacity = '1';
+      _bs.style.pointerEvents = 'auto';
     }
-    if (typeof bfCleanup !== 'undefined' && bfCleanup) { bfCleanup(); bfCleanup = null; }
-    if (typeof roseSilhouetteScreen !== 'undefined') roseSilhouetteScreen.classList.remove('active');
-    if (typeof roseSilCard !== 'undefined') {
-      roseSilCard.style.opacity = '0';
-      roseSilCard.style.transform = 'translateY(1rem)';
+    if (typeof activeCardShell !== 'undefined' && activeCardShell) {
+      activeCardShell.classList.remove('is-turning');
+      activeCardShell.style.transition = '';
+      activeCardShell.style.transform = '';
+      activeCardShell.style.opacity = '1';
     }
-    if (typeof roseSilCleanup !== 'undefined' && roseSilCleanup) { roseSilCleanup(); roseSilCleanup = null; }
-    if (typeof couplePortraitScreen !== 'undefined') couplePortraitScreen.classList.remove('active');
-    if (typeof portraitCard !== 'undefined') {
-      portraitCard.style.opacity = '0';
-      portraitCard.style.transform = 'translateY(1rem)';
-    }
-    if (typeof portraitCleanup !== 'undefined' && portraitCleanup) { portraitCleanup(); portraitCleanup = null; }
-    catLightsScreen.classList.remove('active');
-    catCard.style.opacity = '0';
-    catCard.style.transform = 'translateY(1rem)';
-    if (catCleanup) { catCleanup(); catCleanup = null; }
-    spiderLilyScreen.classList.remove('active');
-    finaleScreen.classList.remove('active');
-    songLyricsScreen.classList.remove('active');
-    loveHeartScreen.classList.remove('active');
-    geometryHeartScreen.classList.remove('active');
-    btnToTulip.classList.remove('next-tulip-ready');
-    btnLoveToSong.classList.remove('next-tulip-ready');
-    btnSongToTulip.classList.remove('next-tulip-ready');
-    if (geoCleanup) { geoCleanup(); geoCleanup = null; }
-    if (loveCleanup) { loveCleanup(); loveCleanup = null; }
-    if (songCleanup) { songCleanup(); songCleanup = null; }
-    if (threeCleanup) { threeCleanup(); threeCleanup = null; }
-    if (lilyCleanup) { lilyCleanup(); lilyCleanup = null; }
-    romanticCard.style.opacity = '0';
-    romanticCard.style.transform = 'translateY(1rem)';
-    lilyCard.style.opacity = '0';
-    lilyCard.style.transform = 'translateY(1rem)';
-    refreshDynamicSession();
-    resetFoldState();
     currentPage = 0;
     renderCurrentPage();
+    if (typeof updateGlobalSwipeBackCue === 'function') updateGlobalSwipeBackCue();
   }
 
   if (btnLilyReplayBook) btnLilyReplayBook.addEventListener('click', resetWholeBook);
@@ -7430,7 +8246,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let catCleanup = null;
 
   function openCatLightsPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -7451,7 +8269,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     spiderLilyScreen.classList.remove('active');
     catCard.style.opacity = '0';
     catCard.style.transform = 'translateY(16px)';
-    pageIndicator.textContent = "Page 14 of 21";
+    pageIndicator.textContent = "Page 20 of 28";
     catLightsScreen.classList.add('active');
     startCatLights();
   }
@@ -8187,35 +9005,6 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       if (clockPillEl) clockPillEl.style.opacity = String(1 - smoothstep(13.6, 15.0, t));
     }
 
-    // Pre-bake 5 progressive offscreen canopy layers per season (keeps ALL ~900+ high-detail
-    // veined textures while cutting draw calls from ~920/frame to just 5/frame -> silky 60fps Sun & Moon!)
-    const CANOPY_LAYERS = 5;
-    const LAYER_SIZE = 520;
-    let bakedCanopies = null;
-    function getBakedCanopies() {
-      if (bakedCanopies) return bakedCanopies;
-      bakedCanopies = SEASONS_META.map(meta => {
-        const layers = [];
-        for (let L = 0; L < CANOPY_LAYERS; L++) {
-          const oc = document.createElement('canvas');
-          oc.width = LAYER_SIZE; oc.height = LAYER_SIZE;
-          const og = oc.getContext('2d');
-          const cx = LAYER_SIZE * 0.5, cy = LAYER_SIZE * 0.78;
-          const scale = LAYER_SIZE * 0.86;
-          for (let idx = L; idx < canopyNodes.length; idx += CANOPY_LAYERS) {
-            const cn = canopyNodes[idx];
-            const lx = cx + cn.nx * scale;
-            const ly = cy + cn.ny * scale;
-            const sz = (12 + cn.r * 13) * (scale / 390);
-            og.drawImage(meta.sprs[cn.ci % meta.sprs.length], lx - sz / 2, ly - sz / 2, sz, sz);
-          }
-          layers.push(oc);
-        }
-        return layers;
-      });
-      return bakedCanopies;
-    }
-
     function frame(now) {
       const t = (now - startTs) / 1000;
       ctx.clearRect(0, 0, W, H);
@@ -8334,7 +9123,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let portraitCleanup = null;
 
   function openCouplePortraitPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -8357,7 +9148,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     catLightsScreen.classList.remove('active');
     portraitCard.style.opacity = '0';
     portraitCard.style.transform = 'translateY(16px)';
-    pageIndicator.textContent = "Page 18 of 21";
+    pageIndicator.textContent = "Page 24 of 28";
     couplePortraitScreen.classList.add('active');
     startCouplePortrait();
   }
@@ -8569,14 +9360,14 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
       // Status phase pill
       if (elapsed < T_OUTLINE) {
-        portraitPhaseEl.textContent = `Page 18 • Sketching Outline... (${Math.round((elapsed / T_OUTLINE) * 100)}%)`;
+        portraitPhaseEl.textContent = `Page 24 • Sketching Outline... (${Math.round((elapsed / T_OUTLINE) * 100)}%)`;
       } else if (elapsed < T_L2) {
         const pct = Math.round(((elapsed - T_OUTLINE) / (T_L2 - T_OUTLINE)) * 100);
-        portraitPhaseEl.textContent = `Page 18 • Painting Portrait... (${pct}%)`;
+        portraitPhaseEl.textContent = `Page 24 • Painting Portrait... (${pct}%)`;
       } else if (elapsed < T_FINAL) {
-        portraitPhaseEl.textContent = 'Page 18 • Finishing Navy Drawing… 💙';
+        portraitPhaseEl.textContent = 'Page 24 • Finishing Navy Drawing… 💙';
       } else {
-        portraitPhaseEl.textContent = 'Page 18 • Us, Forever 💖';
+        portraitPhaseEl.textContent = 'Page 24 • Us, Forever 💖';
       }
 
       if (elapsed >= T_L2 + 0.6 && !cardShown) {
@@ -8608,7 +9399,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let roseSilCleanup = null;
 
   function openRoseSilhouettePage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -8633,7 +9426,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     couplePortraitScreen.classList.remove('active');
     roseSilCard.style.opacity = '0';
     roseSilCard.style.transform = 'translateY(16px)';
-    pageIndicator.textContent = "Page 17 of 21";
+    pageIndicator.textContent = "Page 23 of 28";
     roseSilhouetteScreen.classList.add('active');
     startRoseSilhouette();
   }
@@ -8863,12 +9656,12 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
       // Update live phase badge
       if (elapsed < T_TRACE) {
-        roseSilPhaseEl.textContent = `Page 17 • Tracing Silhouette... (${Math.round(pTrace * 100)}%)`;
+        roseSilPhaseEl.textContent = `Page 23 • Tracing Silhouette... (${Math.round(pTrace * 100)}%)`;
       } else if (elapsed < T_FILL) {
         const pct = Math.round(((elapsed - T_TRACE) / (T_FILL - T_TRACE)) * 100);
-        roseSilPhaseEl.textContent = `Page 17 • Filling Starlight... (${pct}%)`;
+        roseSilPhaseEl.textContent = `Page 23 • Filling Starlight... (${pct}%)`;
       } else {
-        roseSilPhaseEl.textContent = 'Page 17 • For You 🌹';
+        roseSilPhaseEl.textContent = 'Page 23 • For You 🌹';
       }
 
       if (elapsed >= T_QUOTE + 0.2 && !cardShown) {
@@ -8984,7 +9777,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   }
 
   function openBouquetPage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -9015,7 +9810,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       bqCard.style.opacity = '0';
       bqCard.style.transform = 'translateY(1rem)';
     }
-    pageIndicator.textContent = "Page 15 of 21";
+    pageIndicator.textContent = "Page 21 of 28";
     bouquetScreen.classList.add('active');
     startBouquetAnim();
   }
@@ -9122,10 +9917,10 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       const t = (now - startT) / 1000;
 
       if (bqPhaseEl) {
-        if (t < 1.5) bqPhaseEl.textContent = "Page 15 • Stardust Butterfly...";
-        else if (t < 4.4) bqPhaseEl.textContent = "Page 15 • Weaving Every Petal...";
-        else if (t < 9.4) bqPhaseEl.textContent = "Page 15 • Lilies & Roses Close-Up";
-        else bqPhaseEl.textContent = "Page 15 • For You 💐";
+        if (t < 1.5) bqPhaseEl.textContent = "Page 21 • Stardust Butterfly...";
+        else if (t < 4.4) bqPhaseEl.textContent = "Page 21 • Weaving Every Petal...";
+        else if (t < 9.4) bqPhaseEl.textContent = "Page 21 • Lilies & Roses Close-Up";
+        else bqPhaseEl.textContent = "Page 21 • For You 💐";
       }
 
       // Pure pitch-black background matching 27833.mp4
@@ -9309,7 +10104,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   }
 
   function openBlindfoldRosePage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = 'none';
     if (typeof armorCleanup !== 'undefined' && armorCleanup) { armorCleanup(); armorCleanup = null; }
     if (typeof armorPortraitScreen !== 'undefined' && armorPortraitScreen) armorPortraitScreen.classList.remove('active');
     if (typeof bqCleanup !== 'undefined' && bqCleanup) { bqCleanup(); bqCleanup = null; }
@@ -9336,7 +10133,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     couplePortraitScreen.classList.remove('active');
     bfCard.style.opacity = '0';
     bfCard.style.transform = 'translateY(16px)';
-    pageIndicator.textContent = "Page 16 of 21";
+    pageIndicator.textContent = "Page 22 of 28";
     blindfoldRoseScreen.classList.add('active');
     startBlindfoldRose();
   }
@@ -9485,12 +10282,12 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 
       // Status phase pill
       if (elapsed < T_HOLD) {
-        bfPhaseEl.textContent = 'Page 16 • Gathering Stars...';
+        bfPhaseEl.textContent = 'Page 22 • Gathering Stars...';
       } else if (elapsed < T_CONVERGE) {
         const pct = Math.round(gP * 100);
-        bfPhaseEl.textContent = `Page 16 • Forming Memory... (${pct}%)`;
+        bfPhaseEl.textContent = `Page 22 • Forming Memory... (${pct}%)`;
       } else {
-        bfPhaseEl.textContent = 'Page 16 • Feel My Heart 🌸';
+        bfPhaseEl.textContent = 'Page 22 • Feel My Heart 🌸';
       }
 
       if (elapsed >= T_CONVERGE + 0.8 && !cardShown) {
@@ -9533,8 +10330,11 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     romanticCard.style.opacity = '0';
     romanticCard.style.transform = 'translateY(1rem)';
     if (threeCleanup) { threeCleanup(); threeCleanup = null; }
+    questionAnsweredYes = false;
+    document.body.classList.remove('in-animation-mode');
     refreshDynamicSession();
     resetFoldState();
+    const _bs = document.getElementById('book-stage'); if (_bs) _bs.style.display = '';
     currentPage = 0;
     renderCurrentPage();
   });
@@ -9552,12 +10352,13 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   let stCleanup = null;
 
   function openSeasonsTreePage() {
+    document.body.classList.add('in-animation-mode');
     if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
     const stage = document.getElementById('book-stage');
     if (stage) stage.style.display = 'none';
     Sound.init();
     if (typeof Sound.spatialSwipe16D === 'function') Sound.spatialSwipe16D();
-    pageIndicator.textContent = "Page 21 of 21";
+    pageIndicator.textContent = "Page 27 of 28";
     seasonsTreeScreen.classList.add('active');
     startSeasonsTree();
   }
@@ -9567,7 +10368,131 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     Sound.init(); if (typeof Sound.spatialSwipe16D === 'function') Sound.spatialSwipe16D();
     startSeasonsTree();
   });
-  if (btnStReplayBook) btnStReplayBook.addEventListener('click', resetWholeBook);
+  const btnStToCredits = document.getElementById('btn-st-to-credits');
+  if (btnStToCredits) btnStToCredits.addEventListener('click', () => {
+    if (typeof openCreditsPage === 'function') openCreditsPage();
+  });
+
+  // =========================================================
+  // PAGE 22: CINEMATIC MOVIE END CREDITS
+  // =========================================================
+  const creditsScreen = document.getElementById('credits-screen');
+  const creditsCanvas = document.getElementById('credits-canvas');
+  const creditsRoll = document.getElementById('credits-roll');
+  const creditsViewport = document.getElementById('credits-viewport');
+  const creditsPhaseEl = document.getElementById('credits-phase');
+  const btnCreditsReplay = document.getElementById('btn-credits-replay');
+  const btnCreditsReplayBook = document.getElementById('btn-credits-replay-book');
+  let creditsCleanup = null;
+
+  function openCreditsPage() {
+    document.body.classList.add('in-animation-mode');
+    if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
+    const stage = document.getElementById('book-stage');
+    if (stage) stage.style.display = 'none';
+    Sound.init();
+    if (typeof Sound.spatialSwipe16D === 'function') Sound.spatialSwipe16D();
+    pageIndicator.textContent = "Page 28 of 28";
+    if (creditsScreen) creditsScreen.classList.add('active');
+    startCreditsRoll();
+  }
+
+  function startCreditsRoll() {
+    if (creditsCleanup) { creditsCleanup(); creditsCleanup = null; }
+    if (!creditsCanvas || !creditsRoll || !creditsViewport) return;
+
+    const ctx = creditsCanvas.getContext('2d');
+    let W = window.innerWidth, H = window.innerHeight, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth; H = window.innerHeight;
+      creditsCanvas.width = Math.round(W * dpr);
+      creditsCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Subtle starry velvet & golden bokeh embers behind the rolling credits
+    const stars = [];
+    for (let i = 0; i < 110; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + Math.random() * 1.8,
+        sp: 0.004 + Math.random() * 0.012,
+        tw: Math.random() * Math.PI * 2,
+        gold: Math.random() < 0.35
+      });
+    }
+
+    // Measure roll so the Final End Card stops squarely in the vertical center of the screen!
+    creditsRoll.style.transform = 'translate3d(-50%, 100vh, 0)';
+    const endCardEl = document.getElementById('credits-end-card');
+    const rollH = creditsRoll.offsetHeight || 960;
+    const endCardCenter = endCardEl ? (endCardEl.offsetTop + endCardEl.offsetHeight * 0.5) : (rollH - 120);
+    const startY = H + 24;
+    const targetY = Math.round(H * 0.5 - endCardCenter);
+    const ROLL_DUR = 24.0;
+    const startTime = performance.now();
+    let skipped = false;
+    let landed = false;
+    let rafId = 0;
+
+    if (creditsPhaseEl) creditsPhaseEl.textContent = "🎬 End Credits";
+
+    function skipToEndCard(e) {
+      if (e.target && e.target.closest('button')) return;
+      if (!skipped) skipped = true;
+    }
+    creditsViewport.addEventListener('click', skipToEndCard);
+
+    function frame(now) {
+      const elapsed = (now - startTime) / 1000;
+      const p = skipped ? 1 : Math.min(1, elapsed / ROLL_DUR);
+      // Gentle linear-out roll that slows softly right as the End Card centers
+      const easeP = p < 0.85 ? (p / 0.85) * 0.90 : 0.90 + 0.10 * (1 - Math.pow(1 - (p - 0.85) / 0.15, 2));
+      const y = startY + (targetY - startY) * easeP;
+      creditsRoll.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0)`;
+
+      if (p >= 1 && !landed) {
+        landed = true;
+        if (creditsPhaseEl) creditsPhaseEl.textContent = "❤️ The End… Or Our Beginning";
+      }
+
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const sy = ((s.y - elapsed * s.sp) % 1 + 1) % 1;
+        const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(elapsed * 2.1 + s.tw));
+        ctx.fillStyle = s.gold
+          ? `rgba(253, 224, 71, ${(a * 0.58).toFixed(3)})`
+          : `rgba(255, 241, 242, ${(a * 0.52).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, sy * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    rafId = requestAnimationFrame(frame);
+    creditsCleanup = () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      creditsViewport.removeEventListener('click', skipToEndCard);
+    };
+  }
+
+  if (btnCreditsReplay) btnCreditsReplay.addEventListener('click', () => {
+    Sound.init();
+    if (typeof Sound.spatialSwipe16D === 'function') Sound.spatialSwipe16D();
+    startCreditsRoll();
+  });
+  if (btnCreditsReplayBook) btnCreditsReplayBook.addEventListener('click', (e) => {
+    e.stopPropagation();
+    resetWholeBook();
+  });
 
   function startSeasonsTree() {
     if (stCleanup) { stCleanup(); stCleanup = null; }
@@ -9746,6 +10671,69 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       { name: 'Autumn', sub: 'Crimson & Gold Leaves', col: '#fb923c', sprs: autumnSprs, bg: 'autumn' },
       { name: 'Winter', sub: 'Silver-Blue Frost',     col: '#bae6fd', sprs: winterSprs, bg: 'winter' }
     ];
+
+    // Progressive non-blocking canopy baker: spreads baking across Growing frames
+    // so there is ZERO main-thread freeze when Spring Sunrise starts at t = 30s!
+    const CANOPY_LAYERS = 5;
+    const LAYER_SIZE = 520;
+    const bakedCanopies = SEASONS_META.map(() => {
+      const layers = [];
+      for (let L = 0; L < CANOPY_LAYERS; L++) {
+        const oc = document.createElement('canvas');
+        oc.width = LAYER_SIZE; oc.height = LAYER_SIZE;
+        layers.push(oc);
+      }
+      return layers;
+    });
+    const bakedCtxs = bakedCanopies.map(layers => layers.map(oc => oc.getContext('2d')));
+    const bakeCursor = SEASONS_META.map(() => new Array(CANOPY_LAYERS).fill(0));
+    let bakeSeason = 0, bakeLayer = 0;
+    const bakeCx = LAYER_SIZE * 0.5, bakeCy = LAYER_SIZE * 0.78, bakeScale = LAYER_SIZE * 0.86;
+
+    function bakeNodeSlice(sIdx, L, maxDraws) {
+      const meta = SEASONS_META[sIdx];
+      const og = bakedCtxs[sIdx][L];
+      let idx = bakeCursor[sIdx][L];
+      let drawn = 0;
+      const len = canopyNodes.length;
+      while (idx < len && drawn < maxDraws) {
+        if (idx % CANOPY_LAYERS === L) {
+          const cn = canopyNodes[idx];
+          const lx = bakeCx + cn.nx * bakeScale;
+          const ly = bakeCy + cn.ny * bakeScale;
+          const sz = (12 + cn.r * 13) * (bakeScale / 390);
+          og.drawImage(meta.sprs[cn.ci % meta.sprs.length], lx - sz / 2, ly - sz / 2, sz, sz);
+          drawn++;
+        }
+        idx++;
+      }
+      bakeCursor[sIdx][L] = idx;
+      return idx >= len;
+    }
+
+    function stepCanopyBake(budgetPerFrame) {
+      if (bakeSeason >= SEASONS_META.length) return;
+      if (bakeNodeSlice(bakeSeason, bakeLayer, budgetPerFrame)) {
+        bakeLayer++;
+        if (bakeLayer >= CANOPY_LAYERS) {
+          bakeLayer = 0;
+          bakeSeason++;
+        }
+      }
+    }
+
+    function ensureSeasonBaked(sIdx) {
+      const len = canopyNodes.length;
+      for (let L = 0; L < CANOPY_LAYERS; L++) {
+        if (bakeCursor[sIdx][L] < len) {
+          bakeNodeSlice(sIdx, L, len);
+        }
+      }
+    }
+
+    function getBakedCanopies() {
+      return bakedCanopies;
+    }
 
     function getTimeLabel(hourFloat) {
       const h = ((hourFloat % 24) + 24) % 24;
@@ -9955,6 +10943,8 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
       const t = (now - startTs) / 1000;
       const ph = getPhase(t);
       const c = t < 30 ? t : 30 + ((t - 30) % (CYCLE - 30));
+      // Spread canopy baking smoothly across early frames (zero stutter at sunrise!)
+      if (bakeSeason < SEASONS_META.length) stepCanopyBake(t < 29.0 ? 220 : 120);
 
       if (titleEl) { titleEl.textContent = ph.name; titleEl.style.color = ph.col; titleEl.style.textShadow = `0 0 16px ${ph.col}77`; }
       if (subEl) subEl.textContent = ph.sub;
@@ -9993,8 +10983,9 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
         skyTop = [lerp(skyTop[0], mTop[0], noonW), lerp(skyTop[1], mTop[1], noonW), lerp(skyTop[2], mTop[2], noonW)];
         skyBot = [lerp(skyBot[0], mBot[0], noonW), lerp(skyBot[1], mBot[1], noonW), lerp(skyBot[2], mBot[2], noonW)];
         if (riseW > 0.01) {
-          skyTop = [lerp(skyTop[0], 112, riseW * 0.6), lerp(skyTop[1], 88, riseW * 0.6), lerp(skyTop[2], 138, riseW * 0.6)];
-          skyBot = [lerp(skyBot[0], 254, riseW * 0.78), lerp(skyBot[1], 174, riseW * 0.78), lerp(skyBot[2], 136, riseW * 0.78)];
+          const dawnEase = smoothstep(0.0, 0.07, sp);
+          skyTop = [lerp(skyTop[0], 112, riseW * 0.6 * dawnEase), lerp(skyTop[1], 88, riseW * 0.6 * dawnEase), lerp(skyTop[2], 138, riseW * 0.6 * dawnEase)];
+          skyBot = [lerp(skyBot[0], 254, riseW * 0.78 * dawnEase), lerp(skyBot[1], 174, riseW * 0.78 * dawnEase), lerp(skyBot[2], 136, riseW * 0.78 * dawnEase)];
         }
         if (setW > 0.01) {
           skyTop = [lerp(skyTop[0], 68, setW * 0.78), lerp(skyTop[1], 36, setW * 0.78), lerp(skyTop[2], 78, setW * 0.78)];
@@ -10166,6 +11157,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
           ctx.fillStyle = ng;
           ctx.beginPath(); ctx.arc(tx, ty - baseUnit * 0.34, baseUnit * 0.48, 0, 6.283); ctx.fill();
         }
+        ensureSeasonBaked(ph.sIdx);
         const layers = getBakedCanopies()[ph.sIdx];
         const drawSz = baseUnit / 0.86;
         const dx = tx - drawSz * 0.5;
@@ -10177,7 +11169,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
           if (layerA <= 0.02) continue;
           const sparkle = !ph.isDay ? (0.86 + 0.14 * Math.sin(t * 1.9 + L * 1.4)) : 1.0;
           ctx.globalAlpha = layerA * 0.96 * sparkle;
-          ctx.drawImage(layers[L], dx + swayX * (0.6 + L * 0.12), dy, drawSz, drawSz);
+          if (layers && layers[L]) ctx.drawImage(layers[L], dx + swayX * (0.6 + L * 0.12), dy, drawSz, drawSz);
         }
         ctx.globalAlpha = 1;
       }
@@ -10228,17 +11220,20 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   const globalSwipeBackBtn = document.getElementById('global-swipe-back');
 
   function getActiveBookPageNumber() {
-    if (document.getElementById('seasons-tree-screen')?.classList.contains('active')) return 21;
-    if (document.getElementById('fireworks-screen')?.classList.contains('active')) return 20;
-    if (document.getElementById('armor-portrait-screen')?.classList.contains('active')) return 19;
-    if (document.getElementById('couple-portrait-screen')?.classList.contains('active')) return 18;
-    if (document.getElementById('rose-silhouette-screen')?.classList.contains('active')) return 17;
-    if (document.getElementById('blindfold-rose-screen')?.classList.contains('active')) return 16;
-    if (document.getElementById('bouquet-screen')?.classList.contains('active')) return 15;
-    if (document.getElementById('cat-lights-screen')?.classList.contains('active')) return 14;
-    if (document.getElementById('spider-lily-screen')?.classList.contains('active')) return 13;
-    if (document.getElementById('finale-screen')?.classList.contains('active')) return 12;
-    if (document.getElementById('song-lyrics-screen')?.classList.contains('active')) return 11;
+    if (document.getElementById('credits-screen')?.classList.contains('active')) return 28;
+    if (document.getElementById('seasons-tree-screen')?.classList.contains('active')) return 27;
+    if (document.getElementById('fireworks-screen')?.classList.contains('active')) return 26;
+    if (document.getElementById('armor-portrait-screen')?.classList.contains('active')) return 25;
+    if (document.getElementById('couple-portrait-screen')?.classList.contains('active')) return 24;
+    if (document.getElementById('rose-silhouette-screen')?.classList.contains('active')) return 23;
+    if (document.getElementById('blindfold-rose-screen')?.classList.contains('active')) return 22;
+    if (document.getElementById('bouquet-screen')?.classList.contains('active')) return 21;
+    if (document.getElementById('cat-lights-screen')?.classList.contains('active')) return 20;
+    if (document.getElementById('spider-lily-screen')?.classList.contains('active')) return 19;
+    if (document.getElementById('finale-screen')?.classList.contains('active')) return 18;
+    for (let i = 7; i >= 1; i--) {
+      if (document.getElementById(`shayari-${i}-screen`)?.classList.contains('active')) return 10 + i;
+    }
     if (document.getElementById('love-heart-screen')?.classList.contains('active')) return 10;
     if (document.getElementById('geometry-heart-screen')?.classList.contains('active')) return 9;
     if (document.getElementById('infinite-mirror-screen')?.classList.contains('active')) return 8;
@@ -10263,7 +11258,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
   }
 
   function navigateToPage(target) {
-    target = Math.max(0, Math.min(21, target));
+    target = Math.max(0, Math.min(28, target));
     const cur = getActiveBookPageNumber();
     if (document.getElementById('btn-yes') && !questionAnsweredYes) return;
     if (target === cur) return;
@@ -10273,6 +11268,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     else if (typeof Sound.spatialSwipe16D === 'function') Sound.spatialSwipe16D();
 
     if (target <= 7) {
+      document.body.classList.remove('in-animation-mode');
       if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
       const stage = document.getElementById('book-stage');
       if (stage) stage.style.display = '';
@@ -10283,28 +11279,30 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     }
 
     // Hide main inner book stage when jumping to animation pages 8-21
+    document.body.classList.add('in-animation-mode');
     const stage = document.getElementById('book-stage');
     if (stage) stage.style.display = 'none';
 
     if (target === 8 && typeof openInfiniteMirrorPage === 'function') openInfiniteMirrorPage();
     else if (target === 9) {
       if (typeof stopAllPageAnimations === 'function') stopAllPageAnimations();
-      if (pageIndicator) pageIndicator.textContent = "Page 9 of 21";
+      if (pageIndicator) pageIndicator.textContent = "Page 9 of 28";
       if (geometryHeartScreen) geometryHeartScreen.classList.add('active');
       if (typeof startGeometryHeart === 'function') startGeometryHeart();
     }
     else if (target === 10 && typeof openLoveHeartPage === 'function') openLoveHeartPage();
-    else if (target === 11 && typeof openSongLyricsPage === 'function') openSongLyricsPage();
-    else if (target === 12 && typeof openPurpleTulipPage === 'function') openPurpleTulipPage();
-    else if (target === 13 && typeof openSpiderLilyPage === 'function') openSpiderLilyPage();
-    else if (target === 14 && typeof openCatLightsPage === 'function') openCatLightsPage();
-    else if (target === 15 && typeof openBouquetPage === 'function') openBouquetPage();
-    else if (target === 16 && typeof openBlindfoldRosePage === 'function') openBlindfoldRosePage();
-    else if (target === 17 && typeof openRoseSilhouettePage === 'function') openRoseSilhouettePage();
-    else if (target === 18 && typeof openCouplePortraitPage === 'function') openCouplePortraitPage();
-    else if (target === 19 && typeof openArmorPortraitPage === 'function') openArmorPortraitPage();
-    else if (target === 20 && typeof openFireworksPage === 'function') openFireworksPage();
-    else if (target === 21 && typeof openSeasonsTreePage === 'function') openSeasonsTreePage();
+    else if (target >= 11 && target <= 17 && typeof openShayariPage === 'function') openShayariPage(target - 10);
+    else if (target === 18 && typeof openPurpleTulipPage === 'function') openPurpleTulipPage();
+    else if (target === 19 && typeof openSpiderLilyPage === 'function') openSpiderLilyPage();
+    else if (target === 20 && typeof openCatLightsPage === 'function') openCatLightsPage();
+    else if (target === 21 && typeof openBouquetPage === 'function') openBouquetPage();
+    else if (target === 22 && typeof openBlindfoldRosePage === 'function') openBlindfoldRosePage();
+    else if (target === 23 && typeof openRoseSilhouettePage === 'function') openRoseSilhouettePage();
+    else if (target === 24 && typeof openCouplePortraitPage === 'function') openCouplePortraitPage();
+    else if (target === 25 && typeof openArmorPortraitPage === 'function') openArmorPortraitPage();
+    else if (target === 26 && typeof openFireworksPage === 'function') openFireworksPage();
+    else if (target === 27 && typeof openSeasonsTreePage === 'function') openSeasonsTreePage();
+    else if (target === 28 && typeof openCreditsPage === 'function') openCreditsPage();
     updateGlobalSwipeBackCue();
   }
 
@@ -10340,7 +11338,7 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
     const cur = getActiveBookPageNumber();
     if (document.getElementById('btn-yes') && !questionAnsweredYes) return;
     // Inside inner book (Pages 0..6), bookStage handles forward swipe with 3D turn!
-    if (dx < -60 && cur >= TOTAL_PAGES - 1 && cur < 21) {
+    if (dx < -60 && cur >= TOTAL_PAGES - 1 && cur < 28) {
       navigateToPage(cur + 1);
     } else if (dx > 60 && cur > 0) {
       navigateToPage(cur - 1);
@@ -10361,12 +11359,12 @@ section .subtle-swipe-btn{transition:opacity .6s ease}
 <script>
 (() => {
   // ---- Lock swipe (button + hand) until each animation page completes ----
-  const IDS = ['infinite-mirror','geometry-heart','love-heart','song-lyrics','finale','spider-lily','cat-lights','bouquet','blindfold-rose','rose-silhouette','couple-portrait','armor-portrait','fireworks'];
+  const IDS = ['infinite-mirror','geometry-heart','love-heart','finale','spider-lily','cat-lights','bouquet','blindfold-rose','rose-silhouette','couple-portrait','armor-portrait','fireworks'];
   const CARDS = {'infinite-mirror':'mirror-caption','finale':'romantic-card','spider-lily':'lily-card','cat-lights':'cat-card','bouquet':'bq-card','blindfold-rose':'bf-card','rose-silhouette':'rose-sil-card','couple-portrait':'portrait-card','armor-portrait':'armor-card','fireworks':'fw-card'};
-  const PHASE = {'geometry-heart':'geo-phase','love-heart':'love-phase','song-lyrics':'song-phase'};
+  const PHASE = {'geometry-heart':'geo-phase','love-heart':'love-phase':'song-phase'};
   let finished = false;
   try { finished = localStorage.getItem('ebc_book_done') === '1'; } catch (_) {}
-  const lastSec = document.getElementById('seasons-tree-screen');
+  const lastSec = document.getElementById('credits-screen') || document.getElementById('seasons-tree-screen');
   if (lastSec) {
     new MutationObserver(() => {
       if (!finished && lastSec.classList.contains('active')) {
